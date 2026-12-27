@@ -1,0 +1,30 @@
+# Raaga
+
+A reference for the 72 melakarta ragas of Carnatic music and their known janya ragas: their notes, songs to know them by, and where each fact comes from.
+
+Live at https://ivaturi.github.io/raaga/. Static site: plain JS, no build step, nothing to sign in to. Only the look you choose is kept, in localStorage.
+
+- [Vision and principles](docs/vision.md)
+- [Learning log](docs/learning-log.md)
+- [Ideas parking lot](docs/ideas.md)
+- [Changelog](CHANGELOG.md)
+
+Run locally: `python3 -m http.server` and open it in a browser. The themes and the page where you choose one come from `/themes.css`, `/settings.css` and `/looks.js` on the launchpad's site (repo `ivaturi.github.io`); without them, Raaga shows its built-in simple look. Test after any change: `node tools/test.mjs`.
+
+## How it's put together
+
+- `js/facts.js`: the facts, each with its sources.
+- `js/ragas.js`: the scale of each number, the ragas close to one, and finding by name.
+- `js/wheel.js`: the home screen.
+- `js/app.js`: the other pages.
+- `js/theme.js`: the theme, the texture, the typeface and light or dark, the launchpad's or Raaga's own.
+
+A push to `main` runs the test and deploys.
+
+## Adding a fact
+
+Nothing goes in from memory. A line needs two sources that agree, or it stays out; the important notes need one, named on the page. The way up and down of a janya raga must be written the same in both. The test stops a line without its sources.
+
+Raaga isn't connected with its sources. It links to them and copies no notation or lyrics.
+
+MIT, see [LICENSE](LICENSE). The Inter font has [its own licence](fonts/Inter-OFL.txt).

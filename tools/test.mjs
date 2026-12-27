@@ -1,0 +1,49 @@
+// Checks the scales, the facts and their sources, and finding by name. Run: node tools/test.mjs
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const require = createRequire(import.meta.url);
+const R = require("../js/ragas.js");
+
+// The 72: all different, and the numbers of some well-known ones
+const written = m => R.scale(m).map(([l, n]) => l + (n || "")).join(" ");
+assert.equal(new Set(R.NAMES).size, 72);
+assert.equal(new Set(R.NAMES.map((_, i) => written(i + 1))).size, 72);
+assert.equal(written(15), "S R1 G3 M1 P D1 N3 S");
+assert.equal(written(29), "S R2 G3 M1 P D2 N3 S");
+assert.equal(written(65), "S R2 G3 M2 P D2 N3 S");
+for (let m = 1; m <= 72; m++) {
+  const up = R.scale(m).map(s => s[2]);
+  assert.ok(up.every((k, i) => !i || k > up[i - 1]), `${m} goes up`);
+}
+
+// Every line has two sources, except the important notes, which name their one. Every source is a link.
+const cited = list => list.every(([name, url]) => name && /^https?:\/\/\S+$/.test(url));
+for (let m = 1; m <= 72; m++) {
+  const k = R.facts[m], from = Object.fromEntries(k.cited), where = `${m} ${R.name(m)}`;
+  for (const [what, list] of k.cited) {
+    assert.ok(cited(list), `${where}: ${what} has links`);
+    assert.ok(what === "important notes" && (k.by || list.length > 1) || new Set(list.map(s => s[0])).size > 1, `${where}: ${what} has two sources`);
+  }
+  for (const [line, what] of [["mood", "mood"], ["time", "time"], ["moves", "how the notes move"], ["key", "important notes"]]) assert.equal(!!k[line], !!from[what], `${where}: ${what}`);
+  for (const [title] of [...k.songs || [], ...k.films || []]) assert.ok(from[title], `${where}: ${title} is cited`);
+  assert.deepEqual([...k.family || []].sort(), Object.keys(R.janya).filter(f => R.janya[f].of === m).sort(), `${where}: its janya ragas`);
+}
+for (const [f, c] of Object.entries(R.janya)) {
+  assert.ok(cited(c.cited) && new Set(c.cited.map(s => s[0])).size > 1, `${f}: two sources`);
+  assert.ok(c.up.length && c.down.length && [...c.up, ...c.down].every(l => l.split(" ").every(n => /^(S|P|R[123]|G[123]|M[12]|D[123]|N[123])$/.test(n))), `${f}: its notes are written right`);
+  assert.ok(!R.NAMES.includes(f), `${f}: has a name of its own`);
+}
+
+// Finding: every name finds itself first, and the usual spellings find theirs
+for (const [i, n] of R.NAMES.entries()) assert.equal(R.matches(n)[0].m, i + 1, n);
+for (const f of Object.keys(R.janya)) assert.equal(R.matches(f)[0].f, f, f);
+for (const [typed, m] of Object.entries({ shankarabharanam: 29, todi: 8, thodi: 8, kalyani: 65, pantuvarali: 51, "simhendra madhyamam": 57, kiravani: 21, karaharapriya: 22, mayamalavagowlai: 15, harikambodi: 28, vachaspathi: 64, shanmugapriya: 56, 65: 65 })) assert.equal(R.matches(typed)[0].m, m, typed);
+assert.deepEqual([R.matches("zzz"), R.matches("")], [[], []]);
+
+// One version, everywhere
+const read = f => readFileSync(new URL("../" + f, import.meta.url), "utf8");
+const version = read("CHANGELOG.md").match(/^## (\S+) · .+ \(\d{4}-\d\d-\d\d\)$/m)[1];
+assert.ok(read("js/app.js").includes(`VERSION = "${version}"`));
+assert.deepEqual([...new Set([...read("index.html").matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], [version]);
+console.log(`72 ragas and ${Object.keys(R.janya).length} janya ragas: all good.`);
