@@ -116,3 +116,41 @@ h1.only { margin-top: .4rem; }
   .basics .heard { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
   .swaras { word-spacing: .16em; white-space: nowrap; }
 }
+
+/* An iPad on its side (the same words as in wheel.js): the wheel and all its janya ragas on the left half, the raga itself on the right. */
+.kids, .beside { display: none; }
+@media (min-width: 1000px) and (min-height: 560px) and (orientation: landscape) {
+  #app:has(> .home) { max-width: 84rem; height: 100dvh; min-height: 0; }
+  .wide.home { display: grid; min-height: 0; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; }
+  .wide .top { grid-area: 1 / 1 / 2 / 3; align-self: start; z-index: 2; pointer-events: none; }
+  .wide .top > * { pointer-events: auto; }
+  .wide .idea { grid-area: 1 / 1 / 3 / 2; display: block; }
+  .wide .chakra { display: none; }
+  .wide .stage { width: min(100%, calc((100dvh - 9.5rem) * 360 / 440)); margin: .4rem 0 0; }
+  .wide .reel { -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); }
+  .wide .kids { grid-area: 3 / 1; display: block; align-self: start; width: 100%; }
+  .kids p { width: min(100%, calc((100dvh - 9.5rem) * 360 / 440)); color: var(--soft); font-size: .95rem; }
+  .kids div { display: grid; justify-content: start; column-gap: 1.5rem; margin-top: .1rem; }
+  .kids .close { display: flex; flex-wrap: wrap; column-gap: 1.35rem; }
+  .kids button { min-height: clamp(30px, 5dvh, 44px); text-align: left; font: 400 .95rem/1.2 var(--title); }
+  .kids [aria-current] { font-weight: 600; color: var(--accent); }
+  .wide .foot { grid-area: 4 / 1; }
+  .wide .beside { grid-area: 2 / 2 / 5 / 3; display: flex; flex-direction: column; overflow-y: auto; }
+  /* While a name is typed, the keyboard covers the lower half. */
+  .wide .seek { max-width: calc(50% - 1.5rem); margin-right: auto; }
+  .wide .others { grid-area: 1 / 1; align-self: start; margin-top: 46px; z-index: 1; }
+  .wide.finding .idea { margin-top: 5.2rem; }
+  .wide.typing :is(.kids, #branch, .end) { display: none; }
+  .wide.typing { overflow: hidden; }
+  .beside .where b { font: 600 1.35rem/1.2 var(--title); color: var(--ink); margin-right: .35rem; }
+  .beside .where a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ghost); text-underline-offset: .3em; }
+  .beside h1:not(.heading) { margin: .1rem 0 1.3rem; font-size: min(2.3rem, 3.7vw); }
+  .beside h1.long { font-size: min(2rem, 3.2vw); }
+  .beside .facts { grid-template-columns: 6.9rem minmax(0, 1fr); gap: .75rem .6rem; }
+  .beside .sung { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+  .sung dt { margin-bottom: .3rem; color: var(--soft); font-size: .95rem; }
+  .sung small { display: block; color: var(--soft); font-size: .9rem; }
+  .sung a { text-decoration: underline; text-decoration-color: var(--ghost); text-underline-offset: .3em; }
+  .beside .end { margin-top: auto; text-align: right; color: var(--soft); font-size: .95rem; }
+  .end a { display: inline-flex; align-items: center; min-height: 44px; padding-left: 1rem; }
+}

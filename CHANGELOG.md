@@ -2,6 +2,23 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.2.0 · The iPad sideways (2026-12-27)
+
+**What's new for you**
+
+- On an iPad held sideways, the wheel is on the left with all of a raga's janya ragas under it, up to 20.
+- The raga's own page is open on the right, and changes as you turn the wheel.
+- Tap a janya raga and its page opens on the right, while the wheel stays where it is.
+
+**What we're testing**
+
+- With both on one screen, do you wander from raga to raga more than you did on two?
+
+**Known gaps**
+
+- On an iPad that is 1024 pixels wide, the two longest pages, 29 and 65, scroll a little.
+- The same as in 0.1.1.
+
 ## 0.1.2 · The rings swapped (2026-12-27)
 
 **What's new for you**
