@@ -1,7 +1,7 @@
 // The pages: the wheel, a raga, a janya raga, where the facts come from, settings, versions and sources.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.1.2";
+  const VERSION = "0.2.0";
   const { name, janya, facts } = Ragas;
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   // js/theme.js adds the app's name and the sun to every header.
@@ -17,15 +17,21 @@
   const songs = list => (list || []).map(([title, by, notation]) => `<span class="song">${notation ? link(notation, title) : title}<small>${by}</small></span>`).join("");
   let whole = 0;   // the raga whose janya ragas are all shown
 
+  const important = m => {
+    const k = facts[m];
+    return k.key && and(k.key.map(l => swara(Ragas.scale(m).find(s => s[0] === l)))) + (k.by ? `<small>${k.rest ? "to rest on, " : ""}says ${link(k.by[1], k.by[0])}</small>` : "");
+  };
+  const basics = m => { const k = facts[m]; return `${row("notes", `<span class="swaras">${Ragas.scale(m).map(swara).join(" ")}</span>`)}${row("important", important(m))}${row("mood", k.mood && and(k.mood))}${row("time", k.time)}${row("moves", k.moves)}`; };
+  const twin = m => row("with other ma", toMela(m > 36 ? m - 36 : m + 36));
+  const title = m => `<h1 class="${name(m).length > 19 ? "long" : ""}">${name(m)}</h1>`;
+
   function raga(m) {
-    Wheel.at(m);
-    const k = facts[m], scale = Ragas.scale(m), family = k.family || [], all = whole === m || family.length < 8;
-    const important = k.key && and(k.key.map(l => swara(scale.find(s => s[0] === l)))) + (k.by ? `<small>${k.rest ? "to rest on, " : ""}says ${link(k.by[1], k.by[0])}</small>` : "");
-    app.innerHTML = `${head()}<p class="where">${m} · ${Ragas.CHAKRAS[Ragas.chakra(m)]}</p><h1 class="${name(m).length > 19 ? "long" : ""}">${name(m)}</h1>
+    const k = facts[m], family = k.family || [], all = whole === m || family.length < 8;
+    app.innerHTML = `${head()}<p class="where">${m} · ${Ragas.CHAKRAS[Ragas.chakra(m)]}</p>${title(m)}
       <div class="basics">
-        <dl class="facts">${row("notes", `<span class="swaras">${scale.map(swara).join(" ")}</span>`)}${row("important", important)}${row("mood", k.mood && and(k.mood))}${row("time", k.time)}${row("moves", k.moves)}</dl>
+        <dl class="facts">${basics(m)}</dl>
         <dl class="facts heard">${row("songs", songs(k.songs))}${row("movies", songs(k.films))}</dl>
-        <dl class="facts">${row("janya ragas", names(all ? family : family.slice(0, 6), all ? "" : ` <button id="all" type="button">and ${family.length - 6} more</button>`))}${row("with other ma", toMela(m > 36 ? m - 36 : m + 36))}</dl>
+        <dl class="facts">${row("janya ragas", names(all ? family : family.slice(0, 6), all ? "" : ` <button id="all" type="button">and ${family.length - 6} more</button>`))}${twin(m)}</dl>
       </div>
       <nav class="foot">${m > 1 ? `<a href="#raga-${m - 1}" aria-label="${name(m - 1)}">‹ ${m - 1}</a>` : "<span></span>"}<a href="#from-${m}">sources</a>${m < 72 ? `<a href="#raga-${m + 1}" aria-label="${name(m + 1)}">${m + 1} ›</a>` : "<span></span>"}</nav>`;
     const more = document.getElementById("all");
@@ -33,14 +39,40 @@
   }
 
   // A raga born from one of the 72: its own way up and down, and the way back to its parent.
-  function child(f) {
+  function born(f, parent = "") {
     const c = janya[f], { same, one } = Ragas.close(f);
-    Wheel.at(c.of);
     const way = lines => lines.map(l => `<span class="swaras">${l.split(" ").map(swara).join(" ")}</span>`).join("<small>or</small>");
     const visitors = [...Ragas.heard(f)].filter(n => !Ragas.swaras(c.of).has(n));
-    app.innerHTML = `${head(`<a href="#raga-${c.of}">‹ ${name(c.of)}</a>`)}<h1 class="only">${f}</h1>
-      <div class="basics"><dl class="facts">${row("going up", way(c.up))}${row("coming down", way(c.down))}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${row("janya of", toMela(c.of))}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>${c.differs ? `<small>${link(c.differs[1], c.differs[0])} differs</small>` : ""}`)}</dl></div>`;
+    return `<dl class="facts">${row("going up", way(c.up))}${row("coming down", way(c.down))}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${parent}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>${c.differs ? `<small>${link(c.differs[1], c.differs[0])} differs</small>` : ""}`)}</dl>`;
   }
+  function child(f) {
+    const { of } = janya[f];
+    app.innerHTML = `${head(`<a href="#raga-${of}">‹ ${name(of)}</a>`)}<h1 class="only">${f}</h1>
+      <div class="basics">${born(f, row("janya of", toMela(of)))}</div>`;
+  }
+
+  // The page beside the wheel, on an iPad on its side. to: a raga's number, or a janya raga's name. The janya ragas stand under the wheel, so they aren't repeated here.
+  function beside(el, to) {
+    if (janya[to]) el.innerHTML = `<p class="where">janya of ${toMela(janya[to].of)}</p><h1>${to}</h1>${born(to)}`;
+    else {
+      const c = Ragas.chakra(to), k = facts[to];
+      el.innerHTML = `<p class="where"><b>${Ragas.CHAKRAS[c]}</b> chakra ${c + 1} · raga ${to}</p>${title(to)}
+        <dl class="facts">${basics(to)}${twin(to)}</dl>
+        <div class="sung">${[["songs", k.songs], ["movies", k.films]].map(([t, list]) => list ? `<dl><dt>${t}</dt><dd>${songs(list)}</dd></dl>` : "").join("")}</div>
+        <p class="end"><a href="#from-${to}">sources</a></p>`;
+    }
+    el.scrollTop = 0;
+    // A link to another raga turns the wheel to it, on the same screen.
+    el.onclick = e => {
+      const a = e.target.closest("a"), hash = a ? a.hash : "", f = named(hash);
+      if (!f && !hash.startsWith("#raga-")) return;
+      e.preventDefault();
+      if (f) Wheel.on(f); else Wheel.to(+hash.slice(6));
+    };
+  }
+  // The address follows the page beside the wheel, if it named a raga, so that turning the iPad upright or loading again opens the same one.
+  const address = to => typeof to === "number" ? `#raga-${to}` : `#janya-${slug(to)}`;
+  const keep = to => { if (/^#(raga|janya)-/.test(location.hash) && location.hash !== address(to)) history.replaceState(null, "", address(to)); };
 
   function from(m) {
     app.innerHTML = `${head(`<a href="#raga-${m}">‹ ${name(m)}</a>`)}<h1 class="only">sources</h1>
@@ -89,16 +121,19 @@
   }
 
   // From the wheel: a raga by number, or a janya raga by name. all: with every janya raga showing.
-  const open = (to, all) => { if (all) whole = to; location.hash = typeof to === "number" ? `#raga-${to}` : `#janya-${slug(to)}`; };
+  const open = (to, all) => { if (all) whole = to; location.hash = address(to); };
+  const named = hash => Object.keys(janya).find(f => address(f) === decodeURIComponent(hash));
   function route() {
     const hash = decodeURIComponent(location.hash.slice(1)), [, kind, m] = hash.match(/^(raga|from)-(\d+)$/) || [];
     Wheel.leave();
     scrollTo(0, 0);
-    if (facts[m]) return kind === "raga" ? raga(+m) : from(+m);
-    const f = Object.keys(janya).find(f => `janya-${slug(f)}` === hash);
-    if (f) return child(f);
-    ({ settings, customize, versions, sources }[hash] || (() => Wheel.show(app, open)))();
+    const f = named(location.hash), home = () => Wheel.show(app, open, beside, keep);
+    if (facts[m] || f) Wheel.at(f ? janya[f].of : +m, f);
+    if (kind === "from" && facts[m]) return from(+m);
+    if (facts[m] || f) return Wheel.wide() ? home() : f ? child(f) : raga(+m);
+    ({ settings, customize, versions, sources }[hash] || home)();
   }
   addEventListener("hashchange", route);
+  Wheel.big.addEventListener("change", route);
   route();
 })();
