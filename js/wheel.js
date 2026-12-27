@@ -1,7 +1,8 @@
 // The home screen: the 72 as names on a wheel, with rings of their notes in the middle, the janya ragas on a branch, and finding by name.
 // Turning the names moves the rings, and a tap on a ring turns the names.
 const Wheel = (() => {
-  const big = matchMedia("(min-width: 1000px) and (min-height: 560px) and (orientation: landscape)");   // an iPad on its side, as in style.css
+  const big = matchMedia("(min-width: 1000px) and (min-height: 600px) and (orientation: landscape)");   // an iPad on its side, as in style.css
+  const pad = matchMedia("(min-width: 700px) and (min-height: 600px)");   // any tablet, as in style.css: smaller letters, more room around them
   const TOP = 44, HX = 86, HY = 220, STEP = 17;   // the hub, and the degrees between two names. TOP: how much is cut off above on an iPad on its side
   const { name, janya, facts, PAIRS, CHAKRAS } = Ragas;
   const family = m => facts[m].family || [];
@@ -20,9 +21,15 @@ const Wheel = (() => {
     const i = (mela - 1) % 36;
     const ring = (at, r1, r2, l1, l2) => PAIRS.map(([a, b], k) => {
       const [x, y] = polar(k * 60 + 30, (r1 + r2) / 2);
-      return `<path class="seg ${k === at ? "pick" : ""}" d="${part(k * 60 + 1, k * 60 + 59, r1, r2)}"/>` + words([[l1, a], [l2, b]], x, y, 10, k === at ? "inv" : "");
+      return `<path class="seg ${k === at ? "pick" : ""}" d="${part(k * 60 + 1, k * 60 + 59, r1, r2)}"/>` + words([[l1, a], [l2, b]], x, y, pad.matches ? 8.6 : 10, k === at ? "inv" : "");
     }).join("");
-    return ring(i % 6, 57, 86, "D", "N") + ring(Math.floor(i / 6), 25, 55, "R", "G") + `<circle class="seg pick" cx="${HX}" cy="${HY}" r="22"/>` + words([["M", mela > 36 ? 2 : 1]], HX, HY, 15, "inv");
+    return ring(i % 6, 57, 86, "D", "N") + ring(Math.floor(i / 6), 25, 55, "R", "G") + `<circle class="seg pick" cx="${HX}" cy="${HY}" r="22"/>` + words([["M", mela > 36 ? 2 : 1]], HX, HY, pad.matches ? 12.5 : 15, "inv");
+  }
+  // Where the line down to the janya ragas stands: at the right edge, or, on a tablet, right after the longest of the names that it passes.
+  function trunk() {
+    if (!pad.matches) return 352;
+    const ends = [0, 1, 2].map(off => { const t = $("wheel").querySelector(`[data-k="${Math.round(place) + off}"] text`); return HX + Math.cos(off * STEP * Math.PI / 180) * (98 + t.getComputedTextLength()); });
+    return +Math.min(352, Math.max(...ends) + 10).toFixed(1);
   }
   // The janya ragas of the raga in the middle, at the lower right. One that was searched for hangs right under its parent.
   function branch() {
@@ -32,10 +39,10 @@ const Wheel = (() => {
     if (!lit && (gliding || turning || $("home").classList.contains("typing")) || !all.length) return;
     const names = lit ? [lit, ...all.filter(f => f !== lit)] : all, shown = names.length > 4 ? names.slice(0, 3) : names, rows = shown.map(f => [f, f]);
     if (names.length > shown.length) rows.push([`and ${names.length - shown.length} more`, ""]);
-    const from = lit ? 262 : 362, gap = 27, end = from + (rows.length - 1) * gap;
-    b.innerHTML = `<path d="M352 234V${end - 12}"/>` + rows.map(([t, f], i) => {
+    const from = lit ? 262 : pad.matches ? 370 : 362, gap = 27, X = trunk(), end = from + (rows.length - 1) * gap;
+    b.innerHTML = `<path d="M${X} 234V${end - 12}"/>` + rows.map(([t, f], i) => {
       const y = from + i * gap, on = f && f === lit;
-      return `<g data-f="${f}" role="link"><rect x="200" y="${y - 14}" width="160" height="${gap}" fill="transparent"/><path d="M352 ${y - 12}Q352 ${y} 343 ${y}"/><text ${on ? `class="lit" style="font-size:${Math.min(21, 290 / f.length).toFixed(1)}px"` : ""} x="338" y="${y + 5}">${t}</text></g>`;
+      return `<g data-f="${f}" role="link"><rect x="${X - 152}" y="${y - 14}" width="160" height="${gap}" fill="transparent"/><path d="M${X} ${y - 12}Q${X} ${y} ${X - 9} ${y}"/><text ${on ? `class="lit" style="font-size:${Math.min(pad.matches ? 15 : 21, 290 / f.length).toFixed(1)}px"` : ""} x="${X - 14}" y="${y + 5}">${t}</text></g>`;
     }).join("");
   }
   // On a wide screen all of them stand under the wheel, in as many columns as fit.
@@ -51,8 +58,8 @@ const Wheel = (() => {
     // The line from the raga's name down to them
     const s = $("wheel").getBoundingClientRect(), k = 360 / s.width, p = el.firstChild, r = document.createRange();
     r.selectNodeContents(p); const t = r.getBoundingClientRect();
-    const y = (t.top + t.height / 2 - s.top) * k + TOP, x = (t.right - s.left) * k + 7;
-    $("branch").innerHTML = `<path d="M352 234V${y - 12}Q352 ${y} 340 ${y}H${x}"/>`;
+    const y = (t.top + t.height / 2 - s.top) * k + TOP, X = trunk(), x = (t.right - s.left) * k + 7;
+    $("branch").innerHTML = `<path d="M${X} 234V${y - 12}Q${X} ${y} ${X - 12} ${y}H${x}"/>`;
   }
   // The page beside the wheel follows the raga in the middle, or shows the janya raga that was tapped or searched for.
   let last = "";
@@ -70,7 +77,7 @@ const Wheel = (() => {
     let svg = "";
     for (let k = middle - 5; k <= middle + 5; k++) {
       const n = name(wrap(k)), off = k - place, near = Math.max(0, 1 - Math.abs(off));
-      const fit = (354 - x) / (n.length * .575 + (n.match(/m/g) || []).length * .3), size = Math.min(fit, 25 * (.68 + .32 * near));
+      const fit = (354 - x) / (n.length * .575 + (n.match(/m/g) || []).length * .3), size = Math.min(fit, (pad.matches ? 17 : 25) * (.68 + .32 * near));
       const hidden = w ? off > 2.5 || off < -3.5 : lit && off > .5 || under && off > 2.5;   // where the branch hangs
       svg += `<g data-k="${k}" transform="rotate(${(off * STEP).toFixed(2)} ${HX} ${HY})" opacity="${hidden ? 0 : Math.max(.12, 1 - Math.abs(off) * .15).toFixed(2)}"><rect x="${x}" y="${HY - 20}" width="${354 - x}" height="40" fill="transparent"/><text class="name" x="${x}" y="${(HY + size * .33).toFixed(1)}" font-size="${size.toFixed(1)}" font-weight="${near > .5 ? 600 : 400}">${n}</text></g>`;
     }
@@ -174,10 +181,9 @@ const Wheel = (() => {
     $("branch").onclick = e => { const g = e.target.closest("[data-f]"); if (g) open(g.dataset.f || mela, !g.dataset.f); };
     draw();
   }
-  // The columns under the wheel are measured, so they are drawn again when the window or the typeface changes.
-  const again = () => { if (wide()) draw(); };
-  addEventListener("resize", again);
-  document.fonts.addEventListener("loadingdone", again);
+  // On a tablet the names are measured, so they are drawn again when the window or the typeface changes.
+  addEventListener("resize", draw);
+  document.fonts.addEventListener("loadingdone", draw);
   // at: the wheel stands at the raga that was last looked at. to: turns to a raga. on: opens a janya raga beside the wheel.
   const at = (m, f = null) => { mela = place = m; chosen = f; };
   return { show, big, wide, at, leave: stop, to(m) { chosen = lit = null; glide(nearest(m)); }, on(f) { stop(); lit = null; at(janya[f].of, f); draw(); } };

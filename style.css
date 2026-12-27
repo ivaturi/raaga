@@ -106,12 +106,14 @@ h1.only { margin-top: .4rem; }
 
 /* A tablet, either way up. A phone on its side is too low for this. */
 @media (min-width: 700px) and (min-height: 600px) {
-  html:not(:has(.settings)) { font-size: 19px; }
-  #app { max-width: 42rem; padding-left: 2rem; padding-right: 2rem; }
+  #app:not(:has(.settings)) { max-width: 46rem; padding: calc(1.5rem + env(safe-area-inset-top)) 3rem calc(1.5rem + env(safe-area-inset-bottom)); }
+  #branch text { font-size: 10.5px; }
   .stage { width: min(100%, calc((100dvh - 9.5rem) * 360 / 440)); margin: 0 auto; }
-  h1:not(.heading) { font-size: 2.4rem; }
-  .basics { margin-top: 1.6rem; }
-  .basics:has(.heard) { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: auto 1fr; column-gap: 2.5rem; }
+  h1:not(.heading) { font-size: 2.2rem; }
+  .basics { margin-top: 2.4rem; }
+  .facts { gap: 1.5rem .8rem; }
+  .facts + .facts { margin-top: 1.5rem; }
+  .basics:has(.heard) { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: auto 1fr; column-gap: 3rem; }
   .basics .facts { align-content: start; }
   .basics .heard { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
   .swaras { word-spacing: .16em; white-space: nowrap; }
@@ -119,9 +121,9 @@ h1.only { margin-top: .4rem; }
 
 /* An iPad on its side (the same words as in wheel.js): the wheel and all its janya ragas on the left half, the raga itself on the right. */
 .kids, .beside { display: none; }
-@media (min-width: 1000px) and (min-height: 560px) and (orientation: landscape) {
+@media (min-width: 1000px) and (min-height: 600px) and (orientation: landscape) {
   #app:has(> .home) { max-width: 84rem; height: 100dvh; min-height: 0; }
-  .wide.home { display: grid; min-height: 0; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; }
+  .wide.home { display: grid; min-height: 0; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: 4.5rem; }
   .wide .top { grid-area: 1 / 1 / 2 / 3; align-self: start; z-index: 2; pointer-events: none; }
   .wide .top > * { pointer-events: auto; }
   .wide .idea { grid-area: 1 / 1 / 3 / 2; display: block; }
@@ -137,17 +139,17 @@ h1.only { margin-top: .4rem; }
   .wide .foot { grid-area: 4 / 1; }
   .wide .beside { grid-area: 2 / 2 / 5 / 3; display: flex; flex-direction: column; overflow-y: auto; }
   /* While a name is typed, the keyboard covers the lower half. */
-  .wide .seek { max-width: calc(50% - 1.5rem); margin-right: auto; }
+  .wide .seek { max-width: calc(50% - 2.25rem); margin-right: auto; }
   .wide .others { grid-area: 1 / 1; align-self: start; margin-top: 46px; z-index: 1; }
   .wide.finding .idea { margin-top: 5.2rem; }
   .wide.typing :is(.kids, #branch, .end) { display: none; }
   .wide.typing { overflow: hidden; }
   .beside .where b { font: 600 1.35rem/1.2 var(--title); color: var(--ink); margin-right: .35rem; }
   .beside .where a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ghost); text-underline-offset: .3em; }
-  .beside h1:not(.heading) { margin: .1rem 0 1.3rem; font-size: min(2.3rem, 3.7vw); }
-  .beside h1.long { font-size: min(2rem, 3.2vw); }
-  .beside .facts { grid-template-columns: 6.9rem minmax(0, 1fr); gap: .75rem .6rem; }
-  .beside .sung { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+  .beside h1:not(.heading) { margin: .3rem 0 min(2.2rem, 3.6dvh); font-size: 2.1rem; }
+  .beside h1.long { font-size: 1.9rem; }
+  .beside .facts { grid-template-columns: 6.9rem minmax(0, 1fr); gap: min(1.25rem, 2.1dvh) .8rem; }
+  .beside .sung { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: min(2.4rem, 3.8dvh); }
   .sung dt { margin-bottom: .3rem; color: var(--soft); font-size: .95rem; }
   .sung small { display: block; color: var(--soft); font-size: .9rem; }
   .sung a { text-decoration: underline; text-decoration-color: var(--ghost); text-underline-offset: .3em; }
