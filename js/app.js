@@ -139,7 +139,7 @@
   }
 
   // From the wheel: a raga by number, or a janya raga by name. all: with every janya raga showing.
-  const open = (to, all) => { if (all) whole = to; location.hash = address(to); };
+  const open = (to, all) => { if (all) { whole = to; tab = "about"; } location.hash = address(to); };
   const named = hash => Object.keys(janya).find(f => address(f) === decodeURIComponent(hash));
   function route() {
     const hash = decodeURIComponent(location.hash.slice(1)), [, kind, m] = hash.match(/^(raga|from)-(\d+)$/) || [];
