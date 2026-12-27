@@ -159,3 +159,29 @@ h1.only { margin-top: .4rem; }
   .beside .end { margin-top: auto; text-align: right; color: var(--soft); font-size: .95rem; }
   .end a { display: inline-flex; align-items: center; min-height: 44px; padding-left: 1rem; }
 }
+
+/* The piano. Its keys are ivory and black in every theme. */
+.piano { width: 100%; max-width: 32rem; margin-top: 1rem; }
+.board { aspect-ratio: 342 / 139; }
+.board svg { display: block; width: 100%; stroke: none; }
+.board text { font-family: var(--title); font-weight: 600; text-anchor: middle; }
+.board rect { stroke: #6d7678; stroke-width: 1; }
+rect.ivory, circle.ebony, text.ivory { fill: #f4f2ea; }
+rect.ebony, circle.ivory, text.ebony { fill: #20272a; }
+circle.sa { fill: #b4412f; }
+text.sa { fill: #f4f2ea; }
+circle.one { fill: none; stroke-width: 1.5; }
+circle.one.ivory, .way.ivory { stroke: #20272a; }
+circle.one.ebony, .way.ebony { stroke: #f4f2ea; }
+text.one.ivory { fill: #20272a; }
+text.one.ebony { fill: #f4f2ea; }
+.way { fill: none; stroke-width: 1.5; }
+.board .key { fill: var(--soft); font-weight: 500; }
+.piano + .basics { margin-top: .4rem; }
+.said { margin-top: -.25rem; display: flex; align-items: center; justify-content: space-between; min-height: 44px; color: var(--soft); font-size: .9rem; line-height: 1.35; }
+.said button { flex: none; min-height: 44px; padding-left: 1.5rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--ghost); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.choose { height: 100%; display: grid; grid-template-columns: repeat(6, 1fr); }
+.choose button { min-height: 44px; font: 500 1.1rem var(--title); color: var(--soft); }
+.choose [aria-pressed=true] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+@media (min-width: 700px) and (min-height: 600px) { .piano { max-width: 26rem; margin-top: 1.6rem; } .piano + .basics { margin-top: 1.4rem; } }
+.beside .piano { max-width: min(26rem, 46dvh); margin: 0 0 min(.8rem, 1.2dvh); }
