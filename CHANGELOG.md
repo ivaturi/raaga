@@ -2,6 +2,23 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.1.1 · Bhairavi and others (2026-12-27)
+
+**What's new for you**
+
+- 19 more janya ragas have pages, 141 in all. Among them are bhairavi, anandabhairavi, kanada, atana, nattai, surutti and ranjani.
+- Where Wikipedia and Karnatik differ on a janya raga, its page follows Karnatik and says that Wikipedia differs.
+- Begada's way up is now the one that Karnatik gives.
+
+**What we're testing**
+
+- The same as in 0.1.0.
+
+**Known gaps**
+
+- 28 janya ragas from the plan are still left out: Karnatik's raga pages don't have 27 of them, and gopriya's scale there has a note that its parent doesn't.
+- Karnatik prints one note without its number in the way up of kanada and of kalahamsa. The number here is the only one that their parents have.
+
 ## 0.1.0 · The wheel (2026-12-27)
 
 **What's new for you**

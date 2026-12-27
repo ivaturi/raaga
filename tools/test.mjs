@@ -17,7 +17,7 @@ for (let m = 1; m <= 72; m++) {
   assert.ok(up.every((k, i) => !i || k > up[i - 1]), `${m} goes up`);
 }
 
-// Every line has two sources, except the important notes, which name their one. Every source is a link.
+// Every line has two sources, except the important notes, which name their one, and the janya ragas on which Karnatik is preferred to Wikipedia. Every source is a link.
 const cited = list => list.every(([name, url]) => name && /^https?:\/\/\S+$/.test(url));
 for (let m = 1; m <= 72; m++) {
   const k = R.facts[m], from = Object.fromEntries(k.cited), where = `${m} ${R.name(m)}`;
@@ -30,7 +30,8 @@ for (let m = 1; m <= 72; m++) {
   assert.deepEqual([...k.family || []].sort(), Object.keys(R.janya).filter(f => R.janya[f].of === m).sort(), `${where}: its janya ragas`);
 }
 for (const [f, c] of Object.entries(R.janya)) {
-  assert.ok(cited(c.cited) && new Set(c.cited.map(s => s[0])).size > 1, `${f}: two sources`);
+  const from = new Set(c.cited.map(s => s[0]));
+  assert.ok(cited(c.cited) && (c.differs ? cited([c.differs]) && c.differs[0] === "Wikipedia" && from.has("Karnatik") && !from.has("Wikipedia") : from.size > 1), `${f}: two sources, or Karnatik where Wikipedia differs`);
   assert.ok(c.up.length && c.down.length && [...c.up, ...c.down].every(l => l.split(" ").every(n => /^(S|P|R[123]|G[123]|M[12]|D[123]|N[123])$/.test(n))), `${f}: its notes are written right`);
   assert.ok(!R.NAMES.includes(f), `${f}: has a name of its own`);
 }
