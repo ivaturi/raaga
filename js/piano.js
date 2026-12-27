@@ -91,5 +91,5 @@ const Piano = (() => {
     choose(+b.dataset.key);
     box.querySelector("[tabindex]").focus({ preventScroll: true });
   });
-  return { chords: of => `<div class="chords">${chords(of)}</div>`, html: of => `<div class="piano" data-of="${of}">${inside(of)}</div>` };
+  return { KEYS, sa: () => sa, choose, chords: of => `<div class="chords">${chords(of)}</div>`, html: of => `<div class="piano" data-of="${of}">${inside(of)}</div>` };
 })();
