@@ -186,6 +186,25 @@ text.one.ebony { fill: #f4f2ea; }
 .said b { margin-right: .5rem; font: 600 1rem var(--title); color: var(--ink); }
 .said span { display: inline-block; margin-right: 1.1rem; }
 
+.board :is(circle, text, path) { transition: opacity .2s; }
+.board .off { opacity: .22; }
+
+/* Chords */
+.chords { margin-top: 1.4rem; }
+.chords .said { margin: 0 0 .2rem; }
+.starts { display: flex; }
+.starts div { display: flex; flex-wrap: wrap; column-gap: 1.1rem; }
+.starts > span { flex: none; width: 3.9rem; font: 600 1.05rem/44px var(--title); }
+.starts small { margin-left: .25rem; font: 300 .9rem var(--text); color: var(--soft); }
+.chords button { min-height: 44px; font: 500 1rem var(--title); color: var(--soft); }
+.chords button[aria-pressed=true], .swaras button[aria-pressed=true] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .4em; }
+.whole button { display: flex; gap: 1.2rem; align-items: baseline; }
+.whole b { font-weight: 600; }
+.line { display: flex; max-width: 24rem; word-spacing: 0; }
+.line > * { flex: 1 1 0; }
+.swaras button { font: inherit; min-height: 44px; margin: -10px 0; }
+.swaras i { font-style: normal; text-align: center; color: var(--soft); opacity: .6; }
+
 /* A raga's tabs */
 .tabs { display: flex; gap: 1.6rem; margin-top: .2rem; }
 .tabs button { min-height: 44px; font: 500 1.05rem var(--title); color: var(--soft); }
@@ -194,3 +213,6 @@ text.one.ebony { fill: #f4f2ea; }
 @media (min-width: 700px) and (min-height: 600px) { .tabs { margin-top: .8rem; } .tabs + .basics { margin-top: 1.4rem; } .piano + .facts { margin-top: 1.8rem; } }
 .beside .tabs { margin: 0 0 min(1.2rem, 1.8dvh); }
 .beside h1:not(.heading):has(+ .tabs) { margin-bottom: min(.6rem, 1dvh); }
+.beside .chords { margin-top: min(1.4rem, 2dvh); }
+.beside .starts > span { line-height: clamp(30px, 4.2dvh, 44px); }
+.beside .chords button { min-height: clamp(30px, 4.2dvh, 44px); }

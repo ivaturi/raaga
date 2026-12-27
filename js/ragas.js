@@ -23,6 +23,13 @@ const Ragas = (() => {
     return [...heard(of)].map(s => ({ l: s[0], n: s[1] || "", key: ABOVE[s[0]] + +(s[1] || 0), way: !down.has(s) ? "up" : !up.has(s) ? "down" : "" }))
       .concat({ l: "S", n: "", key: 12, way: "" }).sort((a, b) => a.key - b.key);
   }
+  // The chords of three notes that start on each note, as [kind, its notes]. All three have to be heard going up, or all three coming down.
+  const KINDS = [["major", 4, 7], ["minor", 3, 7], ["diminished", 3, 6], ["augmented", 4, 8]];
+  function chords(of) {
+    const list = keys(of).slice(0, -1);
+    return list.map(root => ({ root, chords: KINDS.map(([kind, ...up]) => [kind, [root, ...up.map(k => list.find(s => s.key === (root.key + k) % 12))]])
+      .filter(([, notes]) => notes.every(Boolean) && new Set(notes.map(s => s.way).filter(Boolean)).size < 2) }));
+  }
   // The janya ragas with the same notes as this one, and those with one more or one fewer.
   function close(f) {
     const mine = heard(f), off = g => { const o = heard(g); return [...mine].filter(n => !o.has(n)).length + [...o].filter(n => !mine.has(n)).length; };
@@ -53,6 +60,6 @@ const Ragas = (() => {
     const found = by(n => n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 9, 2);
     return found.length || q.length < 4 ? found : by(n => apart(q, n), Math.max(1, q.length / 4));
   }
-  return { NAMES, CHAKRAS, PAIRS, name, chakra, scale, swaras, heard, keys, close, matches, janya, facts: facts.melas };
+  return { NAMES, CHAKRAS, PAIRS, name, chakra, scale, swaras, heard, keys, chords, close, matches, janya, facts: facts.melas };
 })();
 if (typeof module !== "undefined") module.exports = Ragas;
