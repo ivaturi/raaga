@@ -34,6 +34,7 @@ for (const [f, c] of Object.entries(R.janya)) {
   assert.ok(cited(c.cited) && (c.differs ? cited([c.differs]) && c.differs[0] === "Wikipedia" && from.has("Karnatik") && !from.has("Wikipedia") : from.size > 1), `${f}: two sources, or Karnatik where Wikipedia differs`);
   assert.ok(c.up.length && c.down.length && [...c.up, ...c.down].every(l => l.split(" ").every(n => /^(S|P|R[123]|G[123]|M[12]|D[123]|N[123])$/.test(n))), `${f}: its notes are written right`);
   assert.ok(!R.NAMES.includes(f), `${f}: has a name of its own`);
+  if ("hindustani" in c) assert.ok(cited(c.hindustani) && new Set(c.hindustani.map(s => s[0])).size > 1, `${f}: two sources call it Hindustani`);
 }
 
 // On the piano: every swara has a key of its own, and a janya raga's keys are its parent's, but for its visitors
@@ -60,7 +61,7 @@ for (const [i, n] of R.NAMES.entries()) assert.equal(R.matches(n)[0].m, i + 1, n
 for (const f of Object.keys(R.janya)) assert.equal(R.matches(f)[0].f, f, f);
 for (const [typed, m] of Object.entries({ shankarabharanam: 29, todi: 8, thodi: 8, kalyani: 65, pantuvarali: 51, "simhendra madhyamam": 57, kiravani: 21, karaharapriya: 22, mayamalavagowlai: 15, harikambodi: 28, vachaspathi: 64, shanmugapriya: 56, 65: 65 })) assert.equal(R.matches(typed)[0].m, m, typed);
 // Two ragas with names this close stay two
-for (const [typed, f] of Object.entries({ yaman: "yaman kalyani", "yaman kalyan": "yaman kalyani", yamankalyani: "yaman kalyani", yamuna: "yamuna kalyani", yamunakalyani: "yamuna kalyani" })) assert.equal(R.matches(typed)[0].f, f, typed);
+for (const [typed, f] of Object.entries({ yaman: "yaman kalyani", "yaman kalyan": "yaman kalyani", yamankalyani: "yaman kalyani", yamuna: "yamuna kalyani", yamunakalyani: "yamuna kalyani", bagesri: "bageshri", bhageshri: "bageshri", bageshree: "bageshri" })) assert.equal(R.matches(typed)[0].f, f, typed);
 assert.deepEqual([R.matches("zzz"), R.matches("")], [[], []]);
 
 // One version, everywhere
