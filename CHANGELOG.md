@@ -2,6 +2,25 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.4.0 · Chords (2026-12-27)
+
+**What's new for you**
+
+- Under the piano is every chord of three notes that a raga's notes make: major, minor, diminished and augmented.
+- Tap a chord and its keys stay bright while the others fade. Tap it again to see the whole scale.
+- The chords follow your sa. Change it, and the same chord gets its new name.
+- A janya raga shows a chord only when its three notes are all heard going up, or all coming down.
+
+**What we're testing**
+
+- With all the chords of a raga in sight, do you find one to play along with, without working anything out?
+
+**Known gaps**
+
+- On small phones and on an iPad held sideways, many piano pages scroll. The keys stay in sight.
+- Every black key has one name, so a chord can be spelled differently from a chord book: C♯ major here is often written D♭ major.
+- A chord is shown within the octave of the keys, so its first note isn't always the lowest.
+
 ## 0.3.1 · Yaman kalyani (2026-12-27)
 
 **What's new for you**

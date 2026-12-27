@@ -1,7 +1,7 @@
 // The pages: the wheel, a raga, a janya raga, where the facts come from, settings, versions and sources.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.3.1";
+  const VERSION = "0.4.0";
   const { name, janya, facts } = Ragas;
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   // js/theme.js adds the app's name and the sun to every header.
@@ -19,7 +19,7 @@
   const TABS = ["about", "piano"];
   let tab = TABS[0], again = () => {};   // again: draws the page that is open once more, in the tab that was chosen
   const tabs = () => `<div class="tabs" role="group" aria-label="show">${TABS.map(t => `<button type="button" data-tab="${t}" aria-pressed="${t === tab}">${t}</button>`).join("")}</div>`;
-  const played = (to, lines) => `${Piano.html(to)}<dl class="facts">${lines}</dl>`;
+  const played = (to, lines) => `${Piano.html(to)}<dl class="facts">${lines}</dl>${Piano.chords(to)}`;
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-tab]");
     if (!b || b.dataset.tab === tab) return;
@@ -114,6 +114,7 @@
       <p class="s-print">The notes of the 72 follow from their numbers. Their names are those of the sampurna scheme, the usual one today. Spellings vary.</p>
       <p class="s-print">The way up and down of most janya ragas is the same in two sources, both named on the page. Where ${link("https://en.wikipedia.org/wiki/List_of_Janya_ragas", "Wikipedia's list")} and ${link("https://karnatik.com/ragas.shtml", "Karnatik")} differ, the page follows Karnatik and says so. A raga that Karnatik doesn't describe is left out, unless another source agrees with Wikipedia. Musicians and books do differ, so a scale here is one accepted form, not the only one.</p>
       <p class="s-print">On the piano, each note stands on one of ${link("https://en.wikipedia.org/wiki/Melakarta", "the twelve semitones")} from sa to sa, which are the keys of ${link("https://karnatik.com/melas.shtml", "a piano")}. A few notes with different names share a key, such as R<sub>2</sub> and G<sub>1</sub>.</p>
+      <p class="s-print">The chords are worked out from the notes, and don't come from a source. They are the ${link("https://en.wikipedia.org/wiki/Triad_(music)", "major, minor, diminished and augmented")} chords of three notes, where all three are heard going up, or all three coming down. They are what the notes allow, and not part of the tradition.</p>
       <p class="s-print">The scale is not the raga. Playing its notes in order isn't how it is sung.</p>
       <p class="s-print">Songs with notation and lessons are at ${link("https://www.shivkumar.org/music/", "shivkumar.org")}, by Shivkumar Kalyanaraman. Raaga links there and copies nothing. It isn't connected with any of its sources.</p>
       <p class="s-print">The ${link("https://github.com/ivaturi/raaga", "code")} is MIT licensed. The typefaces are ${link("/fonts/Lora-OFL.txt", "Lora")}, ${link("/fonts/SpaceGrotesk-OFL.txt", "Space Grotesk")} and ${link("fonts/Inter-OFL.txt", "Inter")} (SIL Open Font License).</p>

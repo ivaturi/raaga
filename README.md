@@ -14,8 +14,8 @@ Run locally: `python3 -m http.server` and open it in a browser. The themes and t
 ## How it's put together
 
 - `js/facts.js`: the facts, each with its sources.
-- `js/ragas.js`: the scale of each number, its keys, the ragas close to one, and finding by name.
-- `js/piano.js`: the piano keys, from any sa.
+- `js/ragas.js`: the scale of each number, its keys, the chords its notes make, the ragas close to one, and finding by name.
+- `js/piano.js`: the piano keys, from any sa, and the chords on them.
 - `js/wheel.js`: the home screen.
 - `js/app.js`: the other pages.
 - `js/theme.js`: the theme, the texture, the typeface and light or dark, the launchpad's or Raaga's own.
