@@ -106,8 +106,11 @@ h1.only { margin-top: .4rem; }
 
 /* A tablet, either way up. A phone on its side is too low for this. */
 @media (min-width: 700px) and (min-height: 600px) {
+  #app { max-width: 42rem; padding-left: 2rem; padding-right: 2rem; }
   #app:not(:has(.settings)) { max-width: 46rem; padding: calc(1.5rem + env(safe-area-inset-top)) 3rem calc(1.5rem + env(safe-area-inset-bottom)); }
   #branch text { font-size: 10.5px; }
+  .typing { height: calc(var(--room) - 1.5rem - env(safe-area-inset-top)); }
+  #app:has(> .typing) { padding-bottom: 0; }
   .stage { width: min(100%, calc((100dvh - 9.5rem) * 360 / 440)); margin: 0 auto; }
   h1:not(.heading) { font-size: 2.2rem; }
   .basics { margin-top: 2.4rem; }
