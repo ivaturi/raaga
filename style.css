@@ -1,0 +1,118 @@
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+
+/* Raaga's built-in look, in the colors of the simple theme. /themes.css on the launchpad's site is loaded after this file and sets the same names for the theme in use. */
+:root { color-scheme: light; --paper: #f6f5f1; --ink: #1b1b1b; --soft: #6f6d68; --accent: #c0392b; --text: "Inter", -apple-system, "Helvetica Neue", sans-serif; --title: var(--text); }
+[data-mode=dark] { color-scheme: dark; --paper: #1a1a19; --ink: #efeeea; --soft: #a5a39d; --accent: #ec7565; }
+html { --ghost: color-mix(in srgb, var(--soft) 45%, var(--paper)); background: var(--paper); }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+body { position: relative; color: var(--ink); font: 300 1rem/1.5 var(--text); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+body::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--grain, 0); pointer-events: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul { list-style: none; }
+sub { font-size: .68em; line-height: 0; vertical-align: -.2em; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#app { max-width: 27rem; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; padding: calc(.6rem + env(safe-area-inset-top)) 1.4rem calc(.8rem + env(safe-area-inset-bottom)); }
+
+/* The top of every screen. theme.js puts in the gear, the small icon and name, and the sun. */
+.top { display: flex; flex: none; align-items: center; justify-content: space-between; min-height: 44px; font-size: .85rem; color: var(--soft); }
+.top > a:first-child:not(.app-mark) { display: flex; align-items: center; min-height: 44px; margin-right: auto; padding-right: 1rem; }
+.top .app-mark.app-mark { display: flex; flex: none; align-items: center; gap: .4rem; min-height: 44px; margin: 0 0 0 auto; padding: 0 0 0 .6rem; font: 600 1rem/1 var(--title); letter-spacing: -.02em; color: var(--ink); }
+.app-mark svg { width: 20px; height: 20px; stroke: var(--accent); stroke-width: 30; }
+.brand { font: 600 1.6rem var(--title); color: var(--ink); }
+.brand i { font-style: normal; color: var(--accent); }
+.gear { position: absolute; display: inline-grid; place-items: center; width: 44px; height: 44px; margin: calc(.5lh - 21px) 0 0 -.1rem; color: var(--soft); }
+.gear svg { width: 22px; height: 22px; }
+.top #mode { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -11px 0 .5rem; padding: 0; }
+#mode svg { width: 22px; }
+[data-mode=dark] #mode circle { fill: currentColor; }
+.heading { margin: .9rem 0 .5rem; font: 600 1.65rem/1.2 var(--title); letter-spacing: -.025em; }
+.foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: .4rem; font-size: .95rem; color: var(--soft); }
+.foot > * { display: flex; align-items: center; min-width: 64px; min-height: 44px; }
+.foot > :nth-child(2) { justify-content: center; }
+.foot > :nth-child(3) { justify-content: flex-end; }
+
+/* The wheel */
+.home { flex: 1; display: flex; flex-direction: column; }
+.idea { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.stage { position: relative; width: calc(100% + 2.8rem); margin: 0 -1.4rem; }
+.turn { display: block; width: 100%; stroke: none; touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.turn text { font-family: var(--title); fill: var(--ink); text-anchor: middle; }
+.turn .name { text-anchor: start; }
+.turn .seg { fill: color-mix(in srgb, var(--ink) 9%, var(--paper)); }
+.turn .seg.pick { fill: var(--ink); }
+.turn text.inv { fill: var(--paper); font-weight: 700; }
+.reel { -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
+#branch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; stroke: none; }
+#branch g { pointer-events: auto; cursor: pointer; }
+#branch path { stroke: var(--ghost); stroke-width: 1.2; }
+#branch text { font-family: var(--title); font-size: 15px; text-anchor: end; fill: var(--soft); }
+#branch .lit { font-weight: 600; fill: var(--accent); }
+.chakra { position: absolute; z-index: 1; top: .5rem; right: 0; text-align: right; pointer-events: none; }
+.chakra b { display: block; font: 600 1.7rem/1.2 var(--title); }
+.chakra span { font-size: .95rem; color: var(--soft); }
+@media (max-height: 640px) { .stage { margin-top: 2.2rem; } }
+
+/* Finding by name, on the wheel. While the keyboard is up only the part above it is used. */
+.seek, .others { display: none; }
+.finding :is(.brand, .chakra, .foot) { display: none; }
+.finding .seek { display: flex; flex: 1; align-items: center; }
+.seek input { width: 100%; min-height: 44px; border: 0; border-bottom: 1px solid var(--ghost); border-radius: 0; background: none; color: var(--ink); font: 300 1.15rem var(--text); -webkit-appearance: none; appearance: none; }
+.seek input:focus { outline: none; border-bottom-color: var(--accent); }
+.seek input::-webkit-search-cancel-button { display: none; }
+#unfind { flex: none; width: 44px; height: 44px; }
+#unfind svg { width: 22px; }
+.finding .others { display: flex; flex: none; flex-wrap: wrap; column-gap: 1.2rem; height: 44px; overflow: hidden; color: var(--soft); }
+.others button { min-height: 44px; font: 500 1.02rem var(--title); }
+.others p { line-height: 44px; }
+#app:has(> .typing) { min-height: 0; padding-bottom: 0; }
+.typing { flex: none; height: calc(var(--room) - .6rem - env(safe-area-inset-top)); }
+.typing .idea { min-height: 0; overflow-x: visible; overflow-y: clip; }
+.typing .stage { flex: none; margin-top: 0; }
+
+/* A raga */
+.where { color: var(--soft); font-size: .9rem; }
+h1:not(.heading) { font: 600 clamp(1.45rem, 7.4vw, 2rem)/1.15 var(--title); overflow-wrap: anywhere; }
+h1.long { font-size: clamp(1.2rem, 7vw, 1.75rem); }
+h1.only { margin-top: .4rem; }
+.basics { flex: 1; display: flex; flex-direction: column; margin-top: 1rem; }
+.facts { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 1rem .6rem; }
+.facts + .facts { margin-top: 1rem; }
+.facts:empty { display: none; }
+.facts dt { color: var(--soft); font-size: .95rem; }
+.facts dd { font-size: 1.05rem; line-height: 1.45; }
+.facts small { display: block; color: var(--soft); font-size: .9rem; }
+.song { display: block; }
+.song + .song { margin-top: .55rem; }
+.swaras { display: block; font: 600 1.15rem/1.4 var(--title); letter-spacing: .02em; word-spacing: .28em; }
+:is(.facts, .cited) a { text-decoration: underline; text-decoration-color: var(--ghost); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.names > * { display: inline-block; min-height: 32px; margin-right: .9rem; }
+.names button { color: var(--soft); }
+.cited { margin-top: .6rem; }
+.cited dt { margin-top: 1rem; font-weight: 500; }
+.cited dd { font-size: .98rem; color: var(--soft); }
+.cited a { display: inline-block; margin-right: 1rem; padding: .35rem 0; }
+
+/* For when /settings.css can't be loaded */
+.s-row { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.s-print { margin-top: .9rem; }
+
+.version { margin-top: 1.4rem; }
+.version h2 { font: 600 1.1rem/1.4 var(--title); }
+.version h2 span { font-weight: 500; }
+.version h2 small { display: block; font: 300 .85rem var(--text); color: var(--soft); }
+.version li { margin-top: .5rem; font-size: .95rem; }
+
+/* A tablet, either way up. A phone on its side is too low for this. */
+@media (min-width: 700px) and (min-height: 600px) {
+  html:not(:has(.settings)) { font-size: 19px; }
+  #app { max-width: 42rem; padding-left: 2rem; padding-right: 2rem; }
+  .stage { width: min(100%, calc((100dvh - 9.5rem) * 360 / 440)); margin: 0 auto; }
+  h1:not(.heading) { font-size: 2.4rem; }
+  .basics { margin-top: 1.6rem; }
+  .basics:has(.heard) { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: auto 1fr; column-gap: 2.5rem; }
+  .basics .facts { align-content: start; }
+  .basics .heard { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
+  .swaras { word-spacing: .16em; white-space: nowrap; }
+}
