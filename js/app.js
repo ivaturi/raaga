@@ -15,23 +15,36 @@
   const slug = f => f.replaceAll(" ", "-"), toJanya = f => `<a href="#janya-${slug(f)}">${f}</a>`;
   const names = (fs, more = "") => fs && fs.length ? `<span class="names">${fs.map(toJanya).join(" ")}${more}</span>` : "";
   const songs = list => (list || []).map(([title, by, notation]) => `<span class="song">${notation ? link(notation, title) : title}<small>${by}</small></span>`).join("");
+  // The same raga in tabs: what is known about it, and its notes on an instrument. The tab stays open from one raga to the next.
+  const TABS = ["about", "piano"];
+  let tab = TABS[0], again = () => {};   // again: draws the page that is open once more, in the tab that was chosen
+  const tabs = () => `<div class="tabs" role="group" aria-label="show">${TABS.map(t => `<button type="button" data-tab="${t}" aria-pressed="${t === tab}">${t}</button>`).join("")}</div>`;
+  const played = (to, lines) => `${Piano.html(to)}<dl class="facts">${lines}</dl>`;
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-tab]");
+    if (!b || b.dataset.tab === tab) return;
+    tab = b.dataset.tab; Piano.close(); again();
+    document.querySelector(`[data-tab=${tab}]`).focus({ preventScroll: true });
+  });
   let whole = 0;   // the raga whose janya ragas are all shown
 
   const important = m => {
     const k = facts[m];
     return k.key && and(k.key.map(l => swara(Ragas.scale(m).find(s => s[0] === l)))) + (k.by ? `<small>${k.rest ? "to rest on, " : ""}says ${link(k.by[1], k.by[0])}</small>` : "");
   };
-  const basics = m => { const k = facts[m]; return `${row("important", important(m))}${row("mood", k.mood && and(k.mood))}${row("time", k.time)}${row("moves", k.moves)}`; };
+  const notes = m => row("notes", `<span class="swaras">${Ragas.scale(m).map(swara).join(" ")}</span>`);
+  const basics = m => { const k = facts[m]; return `${notes(m)}${row("important", important(m))}${row("mood", k.mood && and(k.mood))}${row("time", k.time)}${row("moves", k.moves)}`; };
   const twin = m => row("with other ma", toMela(m > 36 ? m - 36 : m + 36));
   const title = m => `<h1 class="${name(m).length > 19 ? "long" : ""}">${name(m)}</h1>`;
 
   function raga(m) {
     const k = facts[m], family = k.family || [], all = whole === m || family.length < 8;
-    app.innerHTML = `${head()}<p class="where">${m} · ${Ragas.CHAKRAS[Ragas.chakra(m)]}</p>${title(m)}${Piano.html(m)}
-      <div class="basics">
+    again = () => raga(m);
+    app.innerHTML = `${head()}<p class="where">${m} · ${Ragas.CHAKRAS[Ragas.chakra(m)]}</p>${title(m)}${tabs()}
+      <div class="basics">${tab === "piano" ? played(m, notes(m)) : `
         <dl class="facts">${basics(m)}</dl>
         <dl class="facts heard">${row("songs", songs(k.songs))}${row("movies", songs(k.films))}</dl>
-        <dl class="facts">${row("janya ragas", names(all ? family : family.slice(0, 6), all ? "" : ` <button id="all" type="button">and ${family.length - 6} more</button>`))}${twin(m)}</dl>
+        <dl class="facts">${row("janya ragas", names(all ? family : family.slice(0, 6), all ? "" : ` <button id="all" type="button">and ${family.length - 6} more</button>`))}${twin(m)}</dl>`}
       </div>
       <nav class="foot">${m > 1 ? `<a href="#raga-${m - 1}" aria-label="${name(m - 1)}">‹ ${m - 1}</a>` : "<span></span>"}<a href="#from-${m}">sources</a>${m < 72 ? `<a href="#raga-${m + 1}" aria-label="${name(m + 1)}">${m + 1} ›</a>` : "<span></span>"}</nav>`;
     const more = document.getElementById("all");
@@ -39,27 +52,30 @@
   }
 
   // A raga born from one of the 72: its own way up and down, and the way back to its parent.
+  const way = lines => lines.map(l => `<span class="swaras">${l.split(" ").map(swara).join(" ")}</span>`).join("<small>or</small>");
+  const ways = c => row("going up", way(c.up)) + row("coming down", way(c.down));
   function born(f, parent = "") {
     const c = janya[f], { same, one } = Ragas.close(f);
-    const way = lines => lines.map(l => `<span class="swaras">${l.split(" ").map(swara).join(" ")}</span>`).join("<small>or</small>");
+    if (tab === "piano") return played(f, ways(c));
     const visitors = [...Ragas.heard(f)].filter(n => !Ragas.swaras(c.of).has(n));
-    return `<dl class="facts">${row("going up", way(c.up))}${row("coming down", way(c.down))}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${parent}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>${c.differs ? `<small>${link(c.differs[1], c.differs[0])} differs</small>` : ""}`)}</dl>`;
+    return `<dl class="facts">${ways(c)}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${parent}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>${c.differs ? `<small>${link(c.differs[1], c.differs[0])} differs</small>` : ""}`)}</dl>`;
   }
   function child(f) {
     const { of } = janya[f];
-    app.innerHTML = `${head(`<a href="#raga-${of}">‹ ${name(of)}</a>`)}<h1 class="only">${f}</h1>${Piano.html(f)}
+    again = () => child(f);
+    app.innerHTML = `${head(`<a href="#raga-${of}">‹ ${name(of)}</a>`)}<h1 class="only">${f}</h1>${tabs()}
       <div class="basics">${born(f, row("janya of", toMela(of)))}</div>`;
   }
 
   // The page beside the wheel, on an iPad on its side. to: a raga's number, or a janya raga's name. The janya ragas stand under the wheel, so they aren't repeated here.
   function beside(el, to) {
-    Piano.close();
-    if (janya[to]) el.innerHTML = `<p class="where">janya of ${toMela(janya[to].of)}</p><h1>${to}</h1>${Piano.html(to)}${born(to)}`;
+    Piano.close(); again = () => beside(el, to);
+    if (janya[to]) el.innerHTML = `<p class="where">janya of ${toMela(janya[to].of)}</p><h1>${to}</h1>${tabs()}${born(to)}`;
     else {
       const c = Ragas.chakra(to), k = facts[to];
-      el.innerHTML = `<p class="where"><b>${Ragas.CHAKRAS[c]}</b> chakra ${c + 1} · raga ${to}</p>${title(to)}${Piano.html(to)}
-        <dl class="facts">${basics(to)}${twin(to)}</dl>
-        <div class="sung">${[["songs", k.songs], ["movies", k.films]].map(([t, list]) => list ? `<dl><dt>${t}</dt><dd>${songs(list)}</dd></dl>` : "").join("")}</div>
+      el.innerHTML = `<p class="where"><b>${Ragas.CHAKRAS[c]}</b> chakra ${c + 1} · raga ${to}</p>${title(to)}${tabs()}
+        ${tab === "piano" ? played(to, notes(to)) : `<dl class="facts">${basics(to)}${twin(to)}</dl>
+        <div class="sung">${[["songs", k.songs], ["movies", k.films]].map(([t, list]) => list ? `<dl><dt>${t}</dt><dd>${songs(list)}</dd></dl>` : "").join("")}</div>`}
         <p class="end"><a href="#from-${to}">sources</a></p>`;
     }
     el.scrollTop = 0;
