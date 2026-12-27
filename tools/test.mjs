@@ -45,6 +45,16 @@ for (const f of Object.keys(R.janya)) {
 }
 assert.deepEqual(R.keys("bhairavi").filter(k => k.way).map(k => k.l + k.n + k.way), ["D1down", "D2up"]);
 
+// Chords: worked out here a second way, from which semitones are heard on each way
+const KINDS = { major: [0, 4, 7], minor: [0, 3, 7], diminished: [0, 3, 6], augmented: [0, 4, 8] };
+for (const of of [...R.NAMES.map((_, i) => i + 1), ...Object.keys(R.janya)]) {
+  const ways = ["up", "down"].map(w => new Set(R.keys(of).filter(k => !k.way || k.way === w).map(k => k.key % 12)));
+  const want = [...Array(12).keys()].flatMap(r => Object.keys(KINDS).filter(q => ways.some(w => KINDS[q].every(i => w.has((r + i) % 12)))).map(q => `${r} ${q}`));
+  assert.deepEqual(R.chords(of).flatMap(c => c.chords.map(([kind]) => `${c.root.key} ${kind}`)), want, `${of}: its chords`);
+}
+assert.deepEqual(R.chords(29).map(c => c.chords.map(x => x[0]).join()), ["major", "minor", "minor", "major", "major", "minor", "diminished"]);
+assert.deepEqual(R.chords("mohanam").flatMap(c => c.chords.map(([kind, notes]) => kind + " " + notes.map(s => s.l + s.n).join(" "))), ["major S G3 P", "minor D2 S G3"]);
+
 // Finding: every name finds itself first, and the usual spellings find theirs
 for (const [i, n] of R.NAMES.entries()) assert.equal(R.matches(n)[0].m, i + 1, n);
 for (const f of Object.keys(R.janya)) assert.equal(R.matches(f)[0].f, f, f);

@@ -161,7 +161,7 @@ h1.only { margin-top: .4rem; }
 }
 
 /* The piano. Its keys are ivory and black in every theme. */
-.piano { width: 100%; }
+.piano { position: sticky; top: 0; z-index: 1; width: 100%; padding-bottom: .4rem; background: var(--paper); }   /* in sight while the chords scroll */
 .board { aspect-ratio: 342 / 139; }
 .board svg { display: block; width: 100%; stroke: none; }
 .board text { font-family: var(--title); font-weight: 600; text-anchor: middle; }
@@ -197,13 +197,7 @@ text.one.ebony { fill: #f4f2ea; }
 .starts > span { flex: none; width: 3.9rem; font: 600 1.05rem/44px var(--title); }
 .starts small { margin-left: .25rem; font: 300 .9rem var(--text); color: var(--soft); }
 .chords button { min-height: 44px; font: 500 1rem var(--title); color: var(--soft); }
-.chords button[aria-pressed=true], .swaras button[aria-pressed=true] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .4em; }
-.whole button { display: flex; gap: 1.2rem; align-items: baseline; }
-.whole b { font-weight: 600; }
-.line { display: flex; max-width: 24rem; word-spacing: 0; }
-.line > * { flex: 1 1 0; }
-.swaras button { font: inherit; min-height: 44px; margin: -10px 0; }
-.swaras i { font-style: normal; text-align: center; color: var(--soft); opacity: .6; }
+.chords button[aria-pressed=true] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .4em; }
 
 /* A raga's tabs */
 .tabs { display: flex; gap: 1.6rem; margin-top: .2rem; }
@@ -216,3 +210,4 @@ text.one.ebony { fill: #f4f2ea; }
 .beside .chords { margin-top: min(1.4rem, 2dvh); }
 .beside .starts > span { line-height: clamp(30px, 4.2dvh, 44px); }
 .beside .chords button { min-height: clamp(30px, 4.2dvh, 44px); }
+.beside .piano + .facts { margin-top: min(1rem, 1.4dvh); }

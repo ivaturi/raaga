@@ -1,8 +1,8 @@
-// A raga's notes on piano keys, from one sa to the next. A tap on any key makes it sa; it is C until then, and the choice is kept on the device.
+// A raga's notes on piano keys, from one sa to the next, and the chords they make. A tap on any key makes it sa; it is C until then, and the choice is kept on the device.
 const Piano = (() => {
   const KEYS = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"], STORE = "raaga.sa";
   const white = k => ![1, 3, 6, 8, 10].includes(k % 12);
-  let sa = 0, view = 2, on = {};   // on: the chord that is showing, by raga, note and kind. view: 1 a note's chords, 2 all of them
+  let sa = 0, on = {};   // on: the chord that is showing, by raga, note and kind
   try { const kept = +localStorage.getItem(STORE); if (KEYS[kept]) sa = kept; } catch (e) {}
 
   // first: the key that is sa, counted from a C. from: the sa before it, whose keys stand out of sight at the left, to slide away.
@@ -42,27 +42,22 @@ const Piano = (() => {
     const c = held(of);
     return c && c.notes.map(s => s.key >= c.root.key ? s.key : c.root.key + (s.key - c.root.key + 12) % 12).map(k => k > 12 ? k - 12 : k);
   }
-  const pick = (r, kind, text) => `<button type="button" data-note="${id(r.root)}" data-kind="${kind}" aria-label="${key(r.root)} ${kind}" aria-pressed="${on.note === id(r.root) && on.kind === kind}">${text}</button>`;
+  const pick = (r, kind) => `<button type="button" data-note="${id(r.root)}" data-kind="${kind}" aria-label="${key(r.root)} ${kind}" aria-pressed="${on.note === id(r.root) && on.kind === kind}">${kind}</button>`;
   function chords(of) {
     const c = held(of), all = starts(of), shown = c && `<b>${key(c.root)} ${c.kind}</b>${c.notes.map(key).join(" ")}`;
-    if (view === 2) return `<p class="said">${shown || "<b>chords its notes make</b>tap one to see it"}</p>${all.map(r => `<div class="starts"><span>${swara(r.root)} <small>${key(r.root)}</small></span><div>${r.chords.map(([kind]) => pick(r, kind, kind)).join("")}</div></div>`).join("")}`;
-    const r = c && all.find(r => r.root.key === c.root.key);
-    return r ? r.chords.map(([kind, notes]) => `<div class="whole">${pick(r, kind, `<b>${key(r.root)} ${kind}</b><span>${notes.map(swara).join(" ")}</span>`)}</div>`).join("") : `<p class="said"><b>chords its notes make</b>tap a note above</p>`;
+    return `<p class="said">${shown || "<b>chords its notes make</b>tap one to see it"}</p>${all.map(r => `<div class="starts"><span>${swara(r.root)} <small>${key(r.root)}</small></span><div>${r.chords.map(([kind]) => pick(r, kind)).join("")}</div></div>`).join("")}`;
   }
-  // The notes in a line, each one opening its chords.
-  const line = (of, notes) => view === 2 ? null : `<span class="line">${notes.map(n => starts(of).some(r => id(r.root) === n) ? `<button type="button" data-note="${n}" aria-pressed="${!!held(of) && on.note === n}">${swara({ l: n[0], n: n[1] || "" })}</button>` : `<i>${swara({ l: n[0], n: n[1] || "" })}</i>`).join("")}</span>`;
   function after(of) {
     for (const el of document.querySelectorAll(".chords")) el.innerHTML = chords(of);
-    for (const b of document.querySelectorAll(".swaras [data-note]")) b.setAttribute("aria-pressed", !!held(of) && on.note === b.dataset.note);
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-note]");
     if (!b) return;
     const { note, kind } = b.dataset, of = document.querySelector(".piano").dataset.of, same = b.getAttribute("aria-pressed") === "true";
-    on = same ? {} : { of, note, kind: kind || starts(of).find(r => id(r.root) === note).chords[0][0] };
+    on = same ? {} : { of, note, kind };
     for (const p of document.querySelectorAll(".piano")) p.innerHTML = inside(p.dataset.of);
     after(of);
-    const again = kind && document.querySelector(`.chords [data-note="${note}"][data-kind="${kind}"]`);
+    const again = document.querySelector(`.chords [data-note="${note}"][data-kind="${kind}"]`);
     if (again) again.focus({ preventScroll: true });
   });
 
@@ -96,5 +91,5 @@ const Piano = (() => {
     choose(+b.dataset.key);
     box.querySelector("[tabindex]").focus({ preventScroll: true });
   });
-  return { line, chords: of => `<div class="chords">${chords(of)}</div>`, set view(v) { view = v; on = {}; }, html: of => `<div class="piano" data-of="${of}">${inside(of)}</div>` };
+  return { chords: of => `<div class="chords">${chords(of)}</div>`, html: of => `<div class="piano" data-of="${of}">${inside(of)}</div>` };
 })();

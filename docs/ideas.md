@@ -5,7 +5,7 @@ New ideas land here, never in the release in progress. Reviewed at each release.
 | Date | Idea |
 | --- | --- |
 | 2026-12-27 | The notes on a guitar, in a tab beside the piano |
-| 2026-12-27 | The chords that a raga's notes make, under the keys. A tap on a key already sets sa, so they need another way in |
+| 2026-12-27 | Chords with four notes |
 | 2026-12-27 | What am I playing? Tap a scale on piano keys, and the 72 narrow down until one is left |
 | 2026-12-27 | Hear the scale |
 | 2026-12-27 | Deep dives on a couple of ragas |

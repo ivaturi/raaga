@@ -1,7 +1,7 @@
 // The pages: the wheel, a raga, a janya raga, where the facts come from, settings, versions and sources.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.3.1";
+  const VERSION = "0.4.0";
   const { name, janya, facts } = Ragas;
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   // js/theme.js adds the app's name and the sun to every header.
@@ -32,7 +32,7 @@
     const k = facts[m];
     return k.key && and(k.key.map(l => swara(Ragas.scale(m).find(s => s[0] === l)))) + (k.by ? `<small>${k.rest ? "to rest on, " : ""}says ${link(k.by[1], k.by[0])}</small>` : "");
   };
-  const notes = (m, tap) => row("notes", `<span class="swaras">${tap && Piano.line(m, Ragas.scale(m).map(([l, n]) => l + (n || ""))) || Ragas.scale(m).map(swara).join(" ")}</span>`);
+  const notes = m => row("notes", `<span class="swaras">${Ragas.scale(m).map(swara).join(" ")}</span>`);
   const basics = m => { const k = facts[m]; return `${notes(m)}${row("important", important(m))}${row("mood", k.mood && and(k.mood))}${row("time", k.time)}${row("moves", k.moves)}`; };
   const twin = m => row("with other ma", toMela(m > 36 ? m - 36 : m + 36));
   const title = m => `<h1 class="${name(m).length > 19 ? "long" : ""}">${name(m)}</h1>`;
@@ -41,7 +41,7 @@
     const k = facts[m], family = k.family || [], all = whole === m || family.length < 8;
     again = () => raga(m);
     app.innerHTML = `${head()}<p class="where">${m} · ${Ragas.CHAKRAS[Ragas.chakra(m)]}</p>${title(m)}${tabs()}
-      <div class="basics">${tab === "piano" ? played(m, notes(m, true)) : `
+      <div class="basics">${tab === "piano" ? played(m, notes(m)) : `
         <dl class="facts">${basics(m)}</dl>
         <dl class="facts heard">${row("songs", songs(k.songs))}${row("movies", songs(k.films))}</dl>
         <dl class="facts">${row("janya ragas", names(all ? family : family.slice(0, 6), all ? "" : ` <button id="all" type="button">and ${family.length - 6} more</button>`))}${twin(m)}</dl>`}
@@ -52,11 +52,11 @@
   }
 
   // A raga born from one of the 72: its own way up and down, and the way back to its parent.
-  const way = (lines, f) => lines.map(l => `<span class="swaras">${f && Piano.line(f, l.split(" ")) || l.split(" ").map(swara).join(" ")}</span>`).join("<small>or</small>");
-  const ways = (c, f) => row("going up", way(c.up, f)) + row("coming down", way(c.down, f));
+  const way = lines => lines.map(l => `<span class="swaras">${l.split(" ").map(swara).join(" ")}</span>`).join("<small>or</small>");
+  const ways = c => row("going up", way(c.up)) + row("coming down", way(c.down));
   function born(f, parent = "") {
     const c = janya[f], { same, one } = Ragas.close(f);
-    if (tab === "piano") return played(f, ways(c, f));
+    if (tab === "piano") return played(f, ways(c));
     const visitors = [...Ragas.heard(f)].filter(n => !Ragas.swaras(c.of).has(n));
     return `<dl class="facts">${ways(c)}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${parent}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>${c.differs ? `<small>${link(c.differs[1], c.differs[0])} differs</small>` : ""}`)}</dl>`;
   }
@@ -74,7 +74,7 @@
     else {
       const c = Ragas.chakra(to), k = facts[to];
       el.innerHTML = `<p class="where"><b>${Ragas.CHAKRAS[c]}</b> chakra ${c + 1} · raga ${to}</p>${title(to)}${tabs()}
-        ${tab === "piano" ? played(to, notes(to, true)) : `<dl class="facts">${basics(to)}${twin(to)}</dl>
+        ${tab === "piano" ? played(to, notes(to)) : `<dl class="facts">${basics(to)}${twin(to)}</dl>
         <div class="sung">${[["songs", k.songs], ["movies", k.films]].map(([t, list]) => list ? `<dl><dt>${t}</dt><dd>${songs(list)}</dd></dl>` : "").join("")}</div>`}
         <p class="end"><a href="#from-${to}">sources</a></p>`;
     }
@@ -114,6 +114,7 @@
       <p class="s-print">The notes of the 72 follow from their numbers. Their names are those of the sampurna scheme, the usual one today. Spellings vary.</p>
       <p class="s-print">The way up and down of most janya ragas is the same in two sources, both named on the page. Where ${link("https://en.wikipedia.org/wiki/List_of_Janya_ragas", "Wikipedia's list")} and ${link("https://karnatik.com/ragas.shtml", "Karnatik")} differ, the page follows Karnatik and says so. A raga that Karnatik doesn't describe is left out, unless another source agrees with Wikipedia. Musicians and books do differ, so a scale here is one accepted form, not the only one.</p>
       <p class="s-print">On the piano, each note stands on one of ${link("https://en.wikipedia.org/wiki/Melakarta", "the twelve semitones")} from sa to sa, which are the keys of ${link("https://karnatik.com/melas.shtml", "a piano")}. A few notes with different names share a key, such as R<sub>2</sub> and G<sub>1</sub>.</p>
+      <p class="s-print">The chords are worked out from the notes, and don't come from a source. They are the ${link("https://en.wikipedia.org/wiki/Triad_(music)", "major, minor, diminished and augmented")} chords of three notes, where all three are heard going up, or all three coming down. They are what the notes allow, and not part of the tradition.</p>
       <p class="s-print">The scale is not the raga. Playing its notes in order isn't how it is sung.</p>
       <p class="s-print">Songs with notation and lessons are at ${link("https://www.shivkumar.org/music/", "shivkumar.org")}, by Shivkumar Kalyanaraman. Raaga links there and copies nothing. It isn't connected with any of its sources.</p>
       <p class="s-print">The ${link("https://github.com/ivaturi/raaga", "code")} is MIT licensed. The typefaces are ${link("/fonts/Lora-OFL.txt", "Lora")}, ${link("/fonts/SpaceGrotesk-OFL.txt", "Space Grotesk")} and ${link("fonts/Inter-OFL.txt", "Inter")} (SIL Open Font License).</p>
