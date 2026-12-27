@@ -2,6 +2,20 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.1.2 · The rings swapped (2026-12-27)
+
+**What's new for you**
+
+- On the wheel, ri and ga are now on the inner ring, and dha and ni on the outer one. Ma stays in the centre.
+
+**What we're testing**
+
+- The same as in 0.1.0.
+
+**Known gaps**
+
+- The same as in 0.1.1.
+
 ## 0.1.1 · Bhairavi and others (2026-12-27)
 
 **What's new for you**
