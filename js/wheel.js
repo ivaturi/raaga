@@ -13,14 +13,14 @@ const Wheel = (() => {
   const polar = (deg, r) => [HX + r * Math.sin(deg * Math.PI / 180), HY - r * Math.cos(deg * Math.PI / 180)].map(v => +v.toFixed(2));
   const part = (a, z, r1, r2) => `M${polar(a, r1)}L${polar(a, r2)}A${r2} ${r2} 0 0 1 ${polar(z, r2)}L${polar(z, r1)}A${r1} ${r1} 0 0 0 ${polar(a, r1)}Z`;
   const words = (list, x, y, size, cls) => `<text class="${cls}" x="${x}" y="${y + size * .35}" font-size="${size}">${list.map(([l, n], i) => `<tspan${i ? ` dy="${-size * .16}"` : ""}>${i ? " " : ""}${l}</tspan><tspan font-size="${size * .7}" dy="${size * .16}">${n}</tspan>`).join("")}</text>`;
-  // Three choices: ri with ga outside, dha with ni inside, and ma in the middle.
+  // Three choices: ri with ga inside, dha with ni outside, and ma in the middle.
   function rings() {
     const i = (mela - 1) % 36;
-    const ring = (at, r1, r2, l1, l2, size) => PAIRS.map(([a, b], k) => {
+    const ring = (at, r1, r2, l1, l2) => PAIRS.map(([a, b], k) => {
       const [x, y] = polar(k * 60 + 30, (r1 + r2) / 2);
-      return `<path class="seg ${k === at ? "pick" : ""}" d="${part(k * 60 + 1, k * 60 + 59, r1, r2)}"/>` + words([[l1, a], [l2, b]], x, y, size, k === at ? "inv" : "");
+      return `<path class="seg ${k === at ? "pick" : ""}" d="${part(k * 60 + 1, k * 60 + 59, r1, r2)}"/>` + words([[l1, a], [l2, b]], x, y, 10, k === at ? "inv" : "");
     }).join("");
-    return ring(Math.floor(i / 6), 57, 86, "R", "G", 11) + ring(i % 6, 25, 55, "D", "N", 10) + `<circle class="seg pick" cx="${HX}" cy="${HY}" r="22"/>` + words([["M", mela > 36 ? 2 : 1]], HX, HY, 15, "inv");
+    return ring(i % 6, 57, 86, "D", "N") + ring(Math.floor(i / 6), 25, 55, "R", "G") + `<circle class="seg pick" cx="${HX}" cy="${HY}" r="22"/>` + words([["M", mela > 36 ? 2 : 1]], HX, HY, 15, "inv");
   }
   // The janya ragas of the raga in the middle, at the lower right. One that was searched for hangs right under its parent.
   function branch() {
@@ -74,7 +74,7 @@ const Wheel = (() => {
     // The rings: a tap in the middle changes ma, and on a ring it picks a pair.
     const ringed = (e, ring) => {
       const i = (mela - 1) % 36, k = Math.floor(hub(e).deg / 60) % 6, half = mela > 36 ? 36 : 0;
-      const m = ring === "outer" ? half + k * 6 + i % 6 + 1 : half + i - i % 6 + k + 1;
+      const m = ring === "inner" ? half + k * 6 + i % 6 + 1 : half + i - i % 6 + k + 1;
       if (m !== mela) glide(nearest(m));
     };
     d.onmousedown = e => e.preventDefault();   // keeps the keyboard, and so the layout, still during a turn
