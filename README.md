@@ -23,7 +23,7 @@ A push to `main` runs the test and deploys.
 
 ## Adding a fact
 
-Nothing goes in from memory. A line needs two sources that agree, or it stays out; the important notes need one, named on the page. The way up and down of a janya raga must be written the same in both. The test stops a line without its sources.
+Nothing goes in from memory. A line needs two sources that agree, or it stays out; the important notes need one, named on the page. The way up and down of a janya raga must be written the same in both. Where Wikipedia and Karnatik differ on its scale or its parent, Karnatik's raga page counts alone, and Wikipedia's list goes under `differs`, so that the page says so. The test stops a line without its sources.
 
 Raaga isn't connected with its sources. It links to them and copies no notation or lyrics.
 

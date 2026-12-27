@@ -12,5 +12,5 @@ New ideas land here, never in the release in progress. Reviewed at each release.
 | 2026-12-27 | Deep dives on a couple of ragas |
 | 2026-12-27 | Quizzes and learning paths, to get familiar with the names, scales and chords |
 | 2026-12-27 | Saving progress outside the app |
-| 2026-12-27 | Janya ragas left out because the sources write their scales differently, such as bhairavi, anandabhairavi, kanada, atana and nattai: find a source that settles each, or show both forms |
+| 2026-12-27 | The 28 janya ragas still left out, because Karnatik's raga pages don't have them or give no clear scale: find a second source for each |
 | 2026-12-27 | Huseni, hamir kalyani and saranga, once a clear scale is found for them |

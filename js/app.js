@@ -1,7 +1,7 @@
 // The pages: the wheel, a raga, a janya raga, where the facts come from, settings, versions and sources.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.1.0";
+  const VERSION = "0.1.1";
   const { name, janya, facts } = Ragas;
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   // js/theme.js adds the app's name and the sun to every header.
@@ -39,7 +39,7 @@
     const way = lines => lines.map(l => `<span class="swaras">${l.split(" ").map(swara).join(" ")}</span>`).join("<small>or</small>");
     const visitors = [...Ragas.heard(f)].filter(n => !Ragas.swaras(c.of).has(n));
     app.innerHTML = `${head(`<a href="#raga-${c.of}">‹ ${name(c.of)}</a>`)}<h1 class="only">${f}</h1>
-      <div class="basics"><dl class="facts">${row("going up", way(c.up))}${row("coming down", way(c.down))}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${row("janya of", toMela(c.of))}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>`)}</dl></div>`;
+      <div class="basics"><dl class="facts">${row("going up", way(c.up))}${row("coming down", way(c.down))}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${row("janya of", toMela(c.of))}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>${c.differs ? `<small>${link(c.differs[1], c.differs[0])} differs</small>` : ""}`)}</dl></div>`;
   }
 
   function from(m) {
@@ -61,9 +61,9 @@
   }
   function sources() {
     app.innerHTML = `<div class="settings">${BACK}<h1 class="heading">sources</h1>
-      <p class="s-print">Every line on a raga's page has two sources that agree, or it is left out. The important notes need only one, and its name stands beside them. "Sources" at the foot of each page lists them, with links.</p>
+      <p class="s-print">Every line on the page of one of the 72 has two sources that agree, or it is left out. The important notes need only one, and its name stands beside them. "Sources" at the foot of each page lists them, with links.</p>
       <p class="s-print">The notes of the 72 follow from their numbers. Their names are those of the sampurna scheme, the usual one today. Spellings vary.</p>
-      <p class="s-print">The way up and down of each janya raga is the same in ${link("https://en.wikipedia.org/wiki/List_of_Janya_ragas", "Wikipedia's list")} and in a second source, named on its page. A raga that the two write differently is left out for now. Musicians and books do differ, so a scale here is one accepted form, not the only one.</p>
+      <p class="s-print">The way up and down of most janya ragas is the same in two sources, both named on the page. Where ${link("https://en.wikipedia.org/wiki/List_of_Janya_ragas", "Wikipedia's list")} and ${link("https://karnatik.com/ragas.shtml", "Karnatik")} differ, the page follows Karnatik and says so. A raga that Karnatik doesn't describe is left out, unless another source agrees with Wikipedia. Musicians and books do differ, so a scale here is one accepted form, not the only one.</p>
       <p class="s-print">The scale is not the raga. Playing its notes in order isn't how it is sung.</p>
       <p class="s-print">Songs with notation and lessons are at ${link("https://www.shivkumar.org/music/", "shivkumar.org")}, by Shivkumar Kalyanaraman. Raaga links there and copies nothing. It isn't connected with any of its sources.</p>
       <p class="s-print">The ${link("https://github.com/ivaturi/raaga", "code")} is MIT licensed. The typefaces are ${link("/fonts/Lora-OFL.txt", "Lora")}, ${link("/fonts/SpaceGrotesk-OFL.txt", "Space Grotesk")} and ${link("fonts/Inter-OFL.txt", "Inter")} (SIL Open Font License).</p>

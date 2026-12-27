@@ -9,6 +9,6 @@ Look up any of the 72 melakartas, or a janya raga you've heard of, and see its n
 1. Less, but better: one raga on a screen, and one thing at a time. What isn't needed yet is a tap away.
 2. Every swara keeps its number (R2, G3).
 3. The scale is not the raga. The app never suggests that playing its notes in order is how the raga is sung.
-4. Only what is known for sure: a fact needs two sources that agree, and each is a link. For important notes one named source is enough.
+4. Only what is known for sure: a fact needs two sources that agree, and each is a link. For important notes one named source is enough. Where Wikipedia and Karnatik differ on a janya raga, Karnatik counts, and the page says that they differ.
 5. A page shows nothing that isn't there yet.
 6. The family look: the launchpad's themes, typefaces, settings page and top line.
