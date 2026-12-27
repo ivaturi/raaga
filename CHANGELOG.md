@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.3.1 · Yaman kalyani (2026-12-27)
+
+**What's new for you**
+
+- Yaman kalyani has a page of its own. Its scale stood under yamuna kalyani until now.
+- Yamuna kalyani now has the way up and down that Karnatik gives for it. Wikipedia counts the two as one raga, and its page says that Wikipedia differs.
+- The Karnatik links of kannada and mahathi now open the right raga. Their notes were right already.
+
+**What we're testing**
+
+- The same as in 0.3.0.
+
+**Known gaps**
+
+- The same as in 0.3.0.
+
 ## 0.3.0 · The piano (2026-12-27)
 
 **What's new for you**

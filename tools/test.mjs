@@ -49,6 +49,8 @@ assert.deepEqual(R.keys("bhairavi").filter(k => k.way).map(k => k.l + k.n + k.wa
 for (const [i, n] of R.NAMES.entries()) assert.equal(R.matches(n)[0].m, i + 1, n);
 for (const f of Object.keys(R.janya)) assert.equal(R.matches(f)[0].f, f, f);
 for (const [typed, m] of Object.entries({ shankarabharanam: 29, todi: 8, thodi: 8, kalyani: 65, pantuvarali: 51, "simhendra madhyamam": 57, kiravani: 21, karaharapriya: 22, mayamalavagowlai: 15, harikambodi: 28, vachaspathi: 64, shanmugapriya: 56, 65: 65 })) assert.equal(R.matches(typed)[0].m, m, typed);
+// Two ragas with names this close stay two
+for (const [typed, f] of Object.entries({ yaman: "yaman kalyani", "yaman kalyan": "yaman kalyani", yamankalyani: "yaman kalyani", yamuna: "yamuna kalyani", yamunakalyani: "yamuna kalyani" })) assert.equal(R.matches(typed)[0].f, f, typed);
 assert.deepEqual([R.matches("zzz"), R.matches("")], [[], []]);
 
 // One version, everywhere
