@@ -16,7 +16,7 @@ Run locally: `python3 -m http.server` and open it in a browser. The themes and t
 - `js/facts.js`: the facts, each with its sources.
 - `js/ragas.js`: the scale of each number, its keys, the chords its notes make, the ragas close to one, and finding by name.
 - `js/piano.js`: the piano keys, from any sa, and the chords on them.
-- `js/songs.js`: the songs you're learning, read from your own private repository, and the screen to practise them.
+- `js/songs.js`: the songs you're learning, read from your own private repository, and the screen to practise them, with the whole song in swaras.
 - `js/wheel.js`: the home screen.
 - `js/app.js`: the other pages.
 - `js/theme.js`: the theme, the texture, the typeface and light or dark, the launchpad's or Raaga's own.
@@ -35,11 +35,12 @@ One file is one song. This one is made up:
  "raga": "mohanam",
  "sources": [["Where it's from", "https://example.com/"]],
  "notes": ["Anything to know about the notes."],
- "lines": [{ "part": "pallavi", "word": "first", "phrases": ["S R2 | G3~ | P", "D2, S | S'"] }]
+ "chords": "Where the chords come from.",
+ "lines": [{ "part": "pallavi", "word": "first", "phrases": ["S R2 | G3~ | P", "D2, S | S'"], "chords": ["S major", "D2 minor"] }]
 }
 ```
 
-`raga` is spelled as in Raaga. `word` is what the line is called. In a phrase, `|` stands between groups, `'` is the octave above, `,` the octave below, and `~`, always last, a note held or slid.
+`raga` is spelled as in Raaga. `word` is what the line is called. In a phrase, `|` stands between groups, `'` is the octave above, `,` the octave below, and `~`, always last, a note held or slid. Chords may be left out. If a line has them, it has one for each phrase: the swara it stands on, and `major`, `minor`, `diminished` or `augmented`. The sentence in the song's own `chords` stands on the page, so it is where to say that they are a suggestion.
 
 Songs belong to others, so none goes in this repository: not in the tests, the pictures or the release notes.
 

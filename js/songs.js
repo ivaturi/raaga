@@ -1,4 +1,4 @@
-// The songs you're learning, to practise one short phrase at a time. They are read from your own private repository called "learning", in music/raaga/songs/,
+// The songs you're learning, each on one page in swaras, to play by ear. They are read from your own private repository called "learning", in music/raaga/songs/,
 // one .json file for each song, with a token that stays on this device. Raaga only reads there. Without a token none of this shows.
 const Songs = (() => {
   const API = "https://api.github.com", FOLDER = "music/raaga/songs/";

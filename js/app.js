@@ -1,7 +1,7 @@
 // The pages: the wheel, a raga, a janya raga, the songs you're learning, where the facts come from, settings, versions and sources.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.5.0";
+  const VERSION = "0.6.0";
   const { name, janya, facts } = Ragas;
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   // js/theme.js adds the app's name and the sun to every header.
