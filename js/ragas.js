@@ -14,6 +14,15 @@ const Ragas = (() => {
   }
   const swaras = m => new Set(scale(m).map(([l, n]) => l + (n || "")));
   const heard = f => new Set([...janya[f].up, ...janya[f].down].join(" ").split(" "));
+  // Each swara of a raga, lowest first, with its semitones above sa, and "up" or "down" when it is heard only on that way. of: a number, or a janya raga's name.
+  const ABOVE = { S: 0, R: 0, G: 1, M: 4, P: 7, D: 7, N: 8 };   // before the swara's own number is added
+  function keys(of) {
+    const c = janya[of];
+    if (!c) return scale(+of).map(([l, n, key]) => ({ l, n: n || "", key, way: "" }));
+    const [up, down] = [c.up, c.down].map(way => new Set(way.join(" ").split(" ")));
+    return [...heard(of)].map(s => ({ l: s[0], n: s[1] || "", key: ABOVE[s[0]] + +(s[1] || 0), way: !down.has(s) ? "up" : !up.has(s) ? "down" : "" }))
+      .concat({ l: "S", n: "", key: 12, way: "" }).sort((a, b) => a.key - b.key);
+  }
   // The janya ragas with the same notes as this one, and those with one more or one fewer.
   function close(f) {
     const mine = heard(f), off = g => { const o = heard(g); return [...mine].filter(n => !o.has(n)).length + [...o].filter(n => !mine.has(n)).length; };
@@ -44,6 +53,6 @@ const Ragas = (() => {
     const found = by(n => n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 9, 2);
     return found.length || q.length < 4 ? found : by(n => apart(q, n), Math.max(1, q.length / 4));
   }
-  return { NAMES, CHAKRAS, PAIRS, name, chakra, scale, swaras, heard, close, matches, janya, facts: facts.melas };
+  return { NAMES, CHAKRAS, PAIRS, name, chakra, scale, swaras, heard, keys, close, matches, janya, facts: facts.melas };
 })();
 if (typeof module !== "undefined") module.exports = Ragas;

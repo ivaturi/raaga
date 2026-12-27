@@ -1,7 +1,7 @@
 // The pages: the wheel, a raga, a janya raga, where the facts come from, settings, versions and sources.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.2.0";
+  const VERSION = "0.3.0";
   const { name, janya, facts } = Ragas;
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   // js/theme.js adds the app's name and the sun to every header.
@@ -113,6 +113,7 @@
       <p class="s-print">Every line on the page of one of the 72 has two sources that agree, or it is left out. The important notes need only one, and its name stands beside them. "Sources" at the foot of each page lists them, with links.</p>
       <p class="s-print">The notes of the 72 follow from their numbers. Their names are those of the sampurna scheme, the usual one today. Spellings vary.</p>
       <p class="s-print">The way up and down of most janya ragas is the same in two sources, both named on the page. Where ${link("https://en.wikipedia.org/wiki/List_of_Janya_ragas", "Wikipedia's list")} and ${link("https://karnatik.com/ragas.shtml", "Karnatik")} differ, the page follows Karnatik and says so. A raga that Karnatik doesn't describe is left out, unless another source agrees with Wikipedia. Musicians and books do differ, so a scale here is one accepted form, not the only one.</p>
+      <p class="s-print">On the piano, each note stands on one of ${link("https://en.wikipedia.org/wiki/Melakarta", "the twelve semitones")} from sa to sa, which are the keys of ${link("https://karnatik.com/melas.shtml", "a piano")}. A few notes with different names share a key, such as R<sub>2</sub> and G<sub>1</sub>.</p>
       <p class="s-print">The scale is not the raga. Playing its notes in order isn't how it is sung.</p>
       <p class="s-print">Songs with notation and lessons are at ${link("https://www.shivkumar.org/music/", "shivkumar.org")}, by Shivkumar Kalyanaraman. Raaga links there and copies nothing. It isn't connected with any of its sources.</p>
       <p class="s-print">The ${link("https://github.com/ivaturi/raaga", "code")} is MIT licensed. The typefaces are ${link("/fonts/Lora-OFL.txt", "Lora")}, ${link("/fonts/SpaceGrotesk-OFL.txt", "Space Grotesk")} and ${link("fonts/Inter-OFL.txt", "Inter")} (SIL Open Font License).</p>

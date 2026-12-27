@@ -2,6 +2,24 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.3.0 · The piano (2026-12-27)
+
+**What's new for you**
+
+- Every raga has two tabs, about and piano. The piano shows its notes on the keys, for the 72 and for the janya ragas.
+- Sa is C to begin with. Tap any key to make it sa, and it stays that way for every raga.
+- A note that a janya raga has only going up or only coming down is an outlined circle with an arrow.
+- On an iPad, the text is smaller and there is more space around it.
+
+**What we're testing**
+
+- With the notes on the keys, can you go from a raga's name to playing its scale without working anything out?
+
+**Known gaps**
+
+- On a small phone, the longest about pages scroll a little more than before, because of the tabs. On an iPad held sideways, 29 and 65 still can.
+- The same as in 0.1.1.
+
 ## 0.2.0 · The iPad sideways (2026-12-27)
 
 **What's new for you**

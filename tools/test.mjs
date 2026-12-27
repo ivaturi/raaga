@@ -36,6 +36,15 @@ for (const [f, c] of Object.entries(R.janya)) {
   assert.ok(!R.NAMES.includes(f), `${f}: has a name of its own`);
 }
 
+// On the piano: every swara has a key of its own, and a janya raga's keys are its parent's, but for its visitors
+for (let m = 1; m <= 72; m++) assert.deepEqual(R.keys(m).map(k => k.key), R.scale(m).map(s => s[2]), `${m}: its keys`);
+for (const f of Object.keys(R.janya)) {
+  const keys = R.keys(f), at = Object.fromEntries(R.scale(R.janya[f].of).map(([l, n, key]) => [l + (n || ""), key]));
+  assert.ok(keys[0].key === 0 && keys.at(-1).key === 12 && keys.every((k, i) => !i || k.key > keys[i - 1].key), `${f}: no two notes on one key`);
+  for (const k of keys.slice(1, -1)) if (k.l + k.n in at) assert.equal(k.key, at[k.l + k.n], `${f}: ${k.l}${k.n}`);
+}
+assert.deepEqual(R.keys("bhairavi").filter(k => k.way).map(k => k.l + k.n + k.way), ["D1down", "D2up"]);
+
 // Finding: every name finds itself first, and the usual spellings find theirs
 for (const [i, n] of R.NAMES.entries()) assert.equal(R.matches(n)[0].m, i + 1, n);
 for (const f of Object.keys(R.janya)) assert.equal(R.matches(f)[0].f, f, f);

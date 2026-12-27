@@ -2,7 +2,7 @@
 
 A reference for the 72 melakarta ragas of Carnatic music and their known janya ragas: their notes, songs to know them by, and where each fact comes from.
 
-Live at https://ivaturi.github.io/raaga/. Static site: plain JS, no build step, nothing to sign in to. Only the look you choose is kept, in localStorage.
+Live at https://ivaturi.github.io/raaga/. Static site: plain JS, no build step, nothing to sign in to. Only the look and the sa you choose are kept, in localStorage.
 
 - [Vision and principles](docs/vision.md)
 - [Learning log](docs/learning-log.md)
@@ -14,7 +14,8 @@ Run locally: `python3 -m http.server` and open it in a browser. The themes and t
 ## How it's put together
 
 - `js/facts.js`: the facts, each with its sources.
-- `js/ragas.js`: the scale of each number, the ragas close to one, and finding by name.
+- `js/ragas.js`: the scale of each number, its keys, the ragas close to one, and finding by name.
+- `js/piano.js`: the piano keys, from any sa.
 - `js/wheel.js`: the home screen.
 - `js/app.js`: the other pages.
 - `js/theme.js`: the theme, the texture, the typeface and light or dark, the launchpad's or Raaga's own.

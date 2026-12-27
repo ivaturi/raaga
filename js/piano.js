@@ -2,18 +2,8 @@
 const Piano = (() => {
   const KEYS = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"], STORE = "raaga.sa";
   const white = k => ![1, 3, 6, 8, 10].includes(k % 12);
-  const above = { S: 0, R: 0, G: 1, M: 4, P: 7, D: 7, N: 8 };   // semitones above sa, before the swara's number is added
   let sa = 0;
   try { const kept = +localStorage.getItem(STORE); if (KEYS[kept]) sa = kept; } catch (e) {}
-
-  // Each swara with its key, and "up" or "down" when it is heard only on that way.
-  function notes(of) {
-    const c = Ragas.janya[of];
-    if (!c) return Ragas.scale(+of).map(([l, n, key]) => ({ l, n: n || "", key, way: "" }));
-    const [up, down] = [c.up, c.down].map(way => new Set(way.join(" ").split(" ")));
-    return [...new Set([...up, ...down])].map(s => ({ l: s[0], n: s[1] || "", key: above[s[0]] + +(s[1] || 0), way: !down.has(s) ? "up" : !up.has(s) ? "down" : "" }))
-      .concat({ l: "S", n: "", key: 12, way: "" }).sort((a, b) => a.key - b.key);
-  }
 
   // first: the key that is sa, counted from a C. from: the sa before it, whose keys stand out of sight at the left, to slide away.
   function draw(list, first = sa, from = first) {
@@ -41,7 +31,7 @@ const Piano = (() => {
 
   // of: a raga's number, or a janya raga's name.
   function inside(of, first, from) {
-    const list = notes(of), ways = ["up", "down"].filter(w => list.some(s => s.way === w));
+    const list = Ragas.keys(of), ways = ["up", "down"].filter(w => list.some(s => s.way === w));
     return `<div class="board">${draw(list, first, from)}</div><p class="said"><b>sa = ${KEYS[sa]}</b> tap a key to change it</p>${ways.length ? `<p class="said">${ways.map(w => `<span>${w === "up" ? "↑ only going up" : "↓ only coming down"}</span>`).join(" ")}</p>` : ""}`;
   }
   function choose(k) {
