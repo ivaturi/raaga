@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.4.1 · Bageshri (2026-12-27)
+
+**What's new for you**
+
+- Bageshri has a page, as a janya raga of kharaharapriya, with its piano and chords.
+- It is marked as a Hindustani raga, and so are behag, dwijavanthi, jaunpuri, sindhubhairavi and yaman kalyani. Each page names two sources for that.
+
+**What we're testing**
+
+- Does the mark help you place a raga that you know from a song?
+
+**Known gaps**
+
+- Brindavana saranga and yamuna kalyani aren't marked, because the sources disagree on whether they are Hindustani. Other ragas may be missing the mark too.
+- The same as in 0.4.0.
+
 ## 0.4.0 · Chords (2026-12-27)
 
 **What's new for you**

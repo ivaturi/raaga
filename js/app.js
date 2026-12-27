@@ -1,7 +1,7 @@
 // The pages: the wheel, a raga, a janya raga, where the facts come from, settings, versions and sources.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.4.0";
+  const VERSION = "0.4.1";
   const { name, janya, facts } = Ragas;
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   // js/theme.js adds the app's name and the sun to every header.
@@ -54,23 +54,24 @@
   // A raga born from one of the 72: its own way up and down, and the way back to its parent.
   const way = lines => lines.map(l => `<span class="swaras">${l.split(" ").map(swara).join(" ")}</span>`).join("<small>or</small>");
   const ways = c => row("going up", way(c.up)) + row("coming down", way(c.down));
+  const north = f => janya[f].hindustani ? "hindustani raga" : "";   // the tag beside or above its name
   function born(f, parent = "") {
     const c = janya[f], { same, one } = Ragas.close(f);
     if (tab === "piano") return played(f, ways(c));
     const visitors = [...Ragas.heard(f)].filter(n => !Ragas.swaras(c.of).has(n));
-    return `<dl class="facts">${ways(c)}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${parent}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>${c.differs ? `<small>${link(c.differs[1], c.differs[0])} differs</small>` : ""}`)}</dl>`;
+    return `<dl class="facts">${ways(c)}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${parent}${row("tradition", c.hindustani && `hindustani, sung in carnatic music too<small>say ${and(c.hindustani.map(([n, u]) => link(u, n.toLowerCase())))}</small>`)}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>${c.differs ? `<small>${link(c.differs[1], c.differs[0])} differs</small>` : ""}`)}</dl>`;
   }
   function child(f) {
     const { of } = janya[f];
     again = () => child(f);
-    app.innerHTML = `${head(`<a href="#raga-${of}">‹ ${name(of)}</a>`)}<h1 class="only">${f}</h1>${tabs()}
+    app.innerHTML = `${head(`<a href="#raga-${of}">‹ ${name(of)}</a>`)}${north(f) ? `<p class="where">${north(f)}</p><h1>` : `<h1 class="only">`}${f}</h1>${tabs()}
       <div class="basics">${born(f, row("janya of", toMela(of)))}</div>`;
   }
 
   // The page beside the wheel, on an iPad on its side. to: a raga's number, or a janya raga's name. The janya ragas stand under the wheel, so they aren't repeated here.
   function beside(el, to) {
     again = () => beside(el, to);
-    if (janya[to]) el.innerHTML = `<p class="where">janya of ${toMela(janya[to].of)}</p><h1>${to}</h1>${tabs()}${born(to)}`;
+    if (janya[to]) el.innerHTML = `<p class="where">janya of ${toMela(janya[to].of)}${north(to) && ` · ${north(to)}`}</p><h1>${to}</h1>${tabs()}${born(to)}`;
     else {
       const c = Ragas.chakra(to), k = facts[to];
       el.innerHTML = `<p class="where"><b>${Ragas.CHAKRAS[c]}</b> chakra ${c + 1} · raga ${to}</p>${title(to)}${tabs()}
@@ -113,6 +114,7 @@
       <p class="s-print">Every line on the page of one of the 72 has two sources that agree, or it is left out. The important notes need only one, and its name stands beside them. "Sources" at the foot of each page lists them, with links.</p>
       <p class="s-print">The notes of the 72 follow from their numbers. Their names are those of the sampurna scheme, the usual one today. Spellings vary.</p>
       <p class="s-print">The way up and down of most janya ragas is the same in two sources, both named on the page. Where ${link("https://en.wikipedia.org/wiki/List_of_Janya_ragas", "Wikipedia's list")} and ${link("https://karnatik.com/ragas.shtml", "Karnatik")} differ, the page follows Karnatik and says so. A raga that Karnatik doesn't describe is left out, unless another source agrees with Wikipedia. Musicians and books do differ, so a scale here is one accepted form, not the only one.</p>
+      <p class="s-print">A janya raga is marked as Hindustani when two sources call it that, or say that Carnatic music took it from there. Both are named on its page. Carnatic musicians sing these ragas too, and may sing them differently. No mark means only that the sources we found don't settle it.</p>
       <p class="s-print">On the piano, each note stands on one of ${link("https://en.wikipedia.org/wiki/Melakarta", "the twelve semitones")} from sa to sa, which are the keys of ${link("https://karnatik.com/melas.shtml", "a piano")}. A few notes with different names share a key, such as R<sub>2</sub> and G<sub>1</sub>.</p>
       <p class="s-print">The chords are worked out from the notes, and don't come from a source. They are the ${link("https://en.wikipedia.org/wiki/Triad_(music)", "major, minor, diminished and augmented")} chords of three notes, where all three are heard going up, or all three coming down. They are what the notes allow, and not part of the tradition.</p>
       <p class="s-print">The scale is not the raga. Playing its notes in order isn't how it is sung.</p>
