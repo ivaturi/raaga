@@ -211,3 +211,67 @@ text.one.ebony { fill: #f4f2ea; }
 .beside .starts > span { line-height: clamp(30px, 4.2dvh, 44px); }
 .beside .chords button { min-height: clamp(30px, 4.2dvh, 44px); }
 .beside .piano + .facts { margin-top: min(1rem, 1.4dvh); }
+
+/* The songs you're learning */
+.foot a[href="#songs"] { white-space: nowrap; }
+.songs { margin-top: 1rem; }
+.to-song { display: block; padding: .6rem 0; }
+.to-song b { display: block; font: 600 1.25rem/1.3 var(--title); }
+.to-song small { color: var(--soft); font-size: .95rem; }
+.song-page .where a { text-decoration: underline; text-decoration-color: var(--ghost); text-underline-offset: .3em; }
+.song-page h1:not(.heading) { font-size: clamp(1.45rem, 7vw, 1.8rem); }
+.practise { margin-top: .9rem; }
+#which { font-size: .95rem; }
+#which b { font-size: 1.15rem; }
+#which span { margin: 0 0 0 .7rem; }
+#phrase { display: flex; flex-wrap: wrap; align-content: center; gap: .1rem .9rem; min-height: 7.6rem; margin-left: -.4rem; }
+#phrase div { display: flex; flex-wrap: wrap; }
+#phrase button { min-width: 2.4rem; min-height: 44px; padding: .45rem .2rem .25rem; border-radius: .5rem; font: 500 1.4rem/1.15 var(--title); color: var(--soft); }
+#phrase sub { font-size: .55em; }
+#phrase small { display: block; margin-top: .2rem; font: 300 .85rem/1.3 var(--text); }
+#phrase i { padding-top: .45rem; font: 500 1.2rem/1.2 var(--title); color: var(--soft); }
+#phrase span { position: relative; }
+#phrase :is(.above, .below)::after { content: ""; position: absolute; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
+#phrase .above::after { top: -2px; }
+#phrase .below::after { bottom: -3px; }
+#phrase [aria-current] { color: var(--paper); background: var(--accent); }
+.board rect.lit { fill: #e88a73; }
+.song-page .board circle.off { opacity: .4; }
+.song-page .board text.off { opacity: .95; }
+.song-page .board :is(circle, text) { transition: none; }
+.play { display: grid; grid-template-columns: 1fr 1.3fr 1.1fr; gap: .6rem; margin-top: .7rem; }
+.play button { min-height: 52px; border-radius: .9rem; font: 600 1.05rem var(--title); background: color-mix(in srgb, var(--ink) 9%, var(--paper)); }
+.play button { white-space: nowrap; }
+@media (max-width: 350px) { .play button { font-size: .95rem; } }
+.play #hear { color: var(--paper); background: var(--ink); }
+.turns { display: flex; justify-content: space-between; margin-top: .2rem; }
+.turns button { min-height: 44px; font: 500 1rem var(--title); }
+.turns button:disabled { opacity: .3; cursor: default; }
+:is(#slow, #repeat) { color: var(--soft); }
+:is(#slow, #repeat)[aria-pressed=true] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .4em; }
+.lines { margin-top: .8rem; }
+.lines > p { color: var(--soft); font-size: .95rem; }
+.lines > div { display: flex; flex-wrap: wrap; column-gap: 1.2rem; margin-bottom: .3rem; }
+.lines button { min-height: 40px; font: 500 1.05rem var(--title); }
+.lines [aria-current] { color: var(--accent); font-weight: 600; }
+.lines summary { min-height: 44px; margin-top: .4rem; line-height: 44px; color: var(--soft); cursor: pointer; }
+.lines details p { margin-bottom: .6rem; font-size: .95rem; }
+.lines details a { text-decoration: underline; text-underline-offset: .3em; }
+#token { width: 100%; min-height: 44px; margin-top: .8rem; border: 0; border-bottom: 1px solid var(--ghost); border-radius: 0; background: none; color: var(--ink); font: 300 1rem var(--text); }
+@media (min-width: 700px) and (min-height: 600px) {
+  .songs { margin-top: 2rem; }
+  .practise { margin-top: 2rem; }
+  #phrase { min-height: 8rem; }
+  .play { margin-top: 1.3rem; }
+  .turns { margin-top: .6rem; }
+  .lines { margin-top: 2rem; }
+}
+/* On an iPad on its side: the song and its lines at the left, the phrase at the right. */
+@media (min-width: 1000px) and (min-height: 600px) and (orientation: landscape) {
+  #app:has(> .song-page) { max-width: 84rem; }
+  .song-page { display: grid; grid-template: auto auto 1fr / 2fr 3fr; column-gap: 4.5rem; }
+  .song-page .top { grid-column: 1 / 3; }
+  .song-page .about-song { grid-area: 2 / 1; margin-top: 1rem; }
+  .song-page .lines { grid-area: 3 / 1; }
+  .song-page .practise { grid-area: 2 / 2 / 4 / 3; margin-top: 1rem; }
+}

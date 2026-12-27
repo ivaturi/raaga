@@ -64,6 +64,18 @@ for (const [typed, m] of Object.entries({ shankarabharanam: 29, todi: 8, thodi: 
 for (const [typed, f] of Object.entries({ yaman: "yaman kalyani", "yaman kalyan": "yaman kalyani", yamankalyani: "yaman kalyani", yamuna: "yamuna kalyani", yamunakalyani: "yamuna kalyani", bagesri: "bageshri", bhageshri: "bageshri", bageshree: "bageshri" })) assert.equal(R.matches(typed)[0].f, f, typed);
 assert.deepEqual([R.matches("zzz"), R.matches("")], [[], []]);
 
+// A song's file, with a made-up one: its notes, in semitones above sa, and what can't be read
+const Songs = require("../js/songs.js");
+const song = (phrases, more) => JSON.stringify({ title: "An example", raga: "mohanam", lines: [{ part: "pallavi", word: "first", phrases }], ...more });
+const played = Songs.read(song(["S R2 | G3~ | P", "D2, S | S'~"], { sources: [["a", "https://example.com/"], ["b", "javascript:alert(1)"], "c"] }));
+assert.deepEqual(played.phrases.map(p => p.list.map(n => n.key)), [[0, 2, 4, 7], [-3, 0, 12]]);
+assert.deepEqual(played.phrases.map(p => p.groups.length), [3, 2]);
+assert.deepEqual(played.phrases.flatMap(p => p.list.map(n => n.held)), [false, false, true, false, false, false, true]);
+assert.deepEqual(played.sources, [["a", "https://example.com/"]], "only real links");
+for (let m = 1; m <= 72; m++) assert.deepEqual(Songs.read(song([written(m)])).phrases[0].list.slice(0, -1).map(n => n.key), R.scale(m).slice(0, -1).map(s => s[2]), `${m}: the same keys as on its page`);
+for (const wrong of ["", "S  | | P", "X", "R", "S1", "M4", "S~'"]) assert.throws(() => Songs.read(song([wrong])), `"${wrong}" isn't a phrase`);
+for (const wrong of [song([]), song(["S"], { title: "" }), song(["S"], { raga: undefined }), "{}", "no"]) assert.throws(() => Songs.read(wrong), wrong);
+
 // One version, everywhere
 const read = f => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const version = read("CHANGELOG.md").match(/^## (\S+) · .+ \(\d{4}-\d\d-\d\d\)$/m)[1];

@@ -174,7 +174,7 @@ const Wheel = (() => {
       <div class="others" id="others" aria-live="polite"></div>
       <div class="idea"><p class="chakra" id="chakra"></p><div class="stage"><svg id="wheel" class="turn reel" viewBox="${box}" tabindex="0" role="slider" aria-label="the 72 ragas" aria-valuemin="1" aria-valuemax="72"></svg><svg id="branch" viewBox="${box}" aria-label="its janya ragas"></svg></div></div>
       <div class="kids" id="kids"></div><div class="beside" id="beside"></div>
-      <div class="foot"><button id="find" type="button">find by name</button></div></div>`;
+      <div class="foot"><button id="find" type="button">find by name</button>${Songs.connected() ? `<a href="#songs">songs i'm learning</a>` : ""}</div></div>`;
     $("kids").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { lit = null; chosen = b.dataset.f; draw(); } };
     touch($("wheel")); find();
     $("branch").onmousedown = e => e.preventDefault();

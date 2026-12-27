@@ -1,7 +1,7 @@
-// The pages: the wheel, a raga, a janya raga, where the facts come from, settings, versions and sources.
+// The pages: the wheel, a raga, a janya raga, the songs you're learning, where the facts come from, settings, versions and sources.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.4.1";
+  const VERSION = "0.5.0";
   const { name, janya, facts } = Ragas;
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   // js/theme.js adds the app's name and the sun to every header.
@@ -43,7 +43,7 @@
     app.innerHTML = `${head()}<p class="where">${m} · ${Ragas.CHAKRAS[Ragas.chakra(m)]}</p>${title(m)}${tabs()}
       <div class="basics">${tab === "piano" ? played(m, notes(m)) : `
         <dl class="facts">${basics(m)}</dl>
-        <dl class="facts heard">${row("songs", songs(k.songs))}${row("movies", songs(k.films))}</dl>
+        <dl class="facts heard">${row("learning", Songs.of(name(m)))}${row("songs", songs(k.songs))}${row("movies", songs(k.films))}</dl>
         <dl class="facts">${row("janya ragas", names(all ? family : family.slice(0, 6), all ? "" : ` <button id="all" type="button">and ${family.length - 6} more</button>`))}${twin(m)}</dl>`}
       </div>
       <nav class="foot">${m > 1 ? `<a href="#raga-${m - 1}" aria-label="${name(m - 1)}">‹ ${m - 1}</a>` : "<span></span>"}<a href="#from-${m}">sources</a>${m < 72 ? `<a href="#raga-${m + 1}" aria-label="${name(m + 1)}">${m + 1} ›</a>` : "<span></span>"}</nav>`;
@@ -59,7 +59,7 @@
     const c = janya[f], { same, one } = Ragas.close(f);
     if (tab === "piano") return played(f, ways(c));
     const visitors = [...Ragas.heard(f)].filter(n => !Ragas.swaras(c.of).has(n));
-    return `<dl class="facts">${ways(c)}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${parent}${row("tradition", c.hindustani && `hindustani, sung in carnatic music too<small>say ${and(c.hindustani.map(([n, u]) => link(u, n.toLowerCase())))}</small>`)}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>${c.differs ? `<small>${link(c.differs[1], c.differs[0])} differs</small>` : ""}`)}</dl>`;
+    return `<dl class="facts">${ways(c)}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${parent}${row("tradition", c.hindustani && `hindustani, sung in carnatic music too<small>say ${and(c.hindustani.map(([n, u]) => link(u, n.toLowerCase())))}</small>`)}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("learning", Songs.of(f))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>${c.differs ? `<small>${link(c.differs[1], c.differs[0])} differs</small>` : ""}`)}</dl>`;
   }
   function child(f) {
     const { of } = janya[f];
@@ -75,7 +75,7 @@
     else {
       const c = Ragas.chakra(to), k = facts[to];
       el.innerHTML = `<p class="where"><b>${Ragas.CHAKRAS[c]}</b> chakra ${c + 1} · raga ${to}</p>${title(to)}${tabs()}
-        ${tab === "piano" ? played(to, notes(to)) : `<dl class="facts">${basics(to)}${twin(to)}</dl>
+        ${tab === "piano" ? played(to, notes(to)) : `<dl class="facts">${basics(to)}${twin(to)}${row("learning", Songs.of(name(to)))}</dl>
         <div class="sung">${[["songs", k.songs], ["movies", k.films]].map(([t, list]) => list ? `<dl><dt>${t}</dt><dd>${songs(list)}</dd></dl>` : "").join("")}</div>`}
         <p class="end"><a href="#from-${to}">sources</a></p>`;
     }
@@ -101,9 +101,43 @@
   function settings() {
     app.innerHTML = `<div class="settings">${head()}<h1 class="heading">settings</h1>
       ${RaagaTheme.available ? `<div class="s-group">${setting("#customize", "customize", Looks.name(RaagaTheme))}</div>` : ""}
-      <div class="s-group">${setting("/", "launchpad", "your other apps")}</div>
+      <div class="s-group">${setting("#sync", "github sync", Songs.connected() ? "connected" : "not connected")}${setting("/", "launchpad", "your other apps")}</div>
       <div class="s-group">${setting("#versions", `raaga ${VERSION}`, "release notes")}${setting("#sources", "sources")}</div></div>`;
   }
+  // Reading the songs you're learning, laid out as in every app. message: how it went. paste: the token of another app didn't work.
+  function why(e) {
+    if (e.open) return "Your repo called learning is public. Make it private first.";
+    if (e.status === 401) return "GitHub didn't accept that token. Check that you copied all of it, and that it hasn't expired.";
+    if (e.status === 403 || e.status === 404) return "That token can't read a private repo called learning. Check that you have one, and that the token has access to it.";
+    return "Couldn't reach GitHub. Check that you're online and try again.";
+  }
+  const counted = () => `${Songs.count()} song${Songs.count() === 1 ? "" : "s"} on this device.`;
+  function sync(message = "", paste = false) {
+    const on = Songs.connected(), reuse = !on && !paste && Songs.reuse();
+    app.innerHTML = `<div class="settings">${BACK}<h1 class="heading">github sync</h1><form id="connect">
+      ${on ? `<p class="s-print">The songs you're learning are read from ${link(Songs.url(), "music/raaga/songs")} in your private repo called learning, when you open Raaga. Raaga only reads there.</p><p class="s-print" id="count">${counted()}</p>`
+      : `<p class="s-print">Raaga can show the songs you're learning, from your private repo on GitHub called learning.</p>${reuse ? `<p class="s-print">Another app on this device already has a token for it, so there's nothing to paste.</p>`
+      : `<p class="s-print">Paste the token you made for another learning app, or ${link(Songs.tokenUrl, "create one on GitHub")}: under “Repository access”, pick “Only select repositories”, then learning.</p><input id="token" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub token">`}`}
+      <p class="s-print" id="how" aria-live="polite">${message}</p>
+      <div class="s-group">${on ? `<button class="s-row" type="button" id="off"><span>disconnect</span></button>` : `<button class="s-row" type="submit"><span>connect</span><span class="s-note">→</span></button>`}</div></form></div>`;
+    const off = document.getElementById("off");
+    // Connected: whether it still works shows here, and nowhere else.
+    if (on) Songs.refresh().then(() => { const el = document.getElementById("count"); if (el) el.textContent = counted(); }, e => { const el = document.getElementById("how"); if (el && Songs.connected()) el.textContent = why(e); });
+    if (off) off.onclick = () => { Songs.disconnect(); sync("Disconnected. The songs are off this device, and still in your repo."); };
+    document.getElementById("connect").onsubmit = e => {
+      e.preventDefault();
+      const box = document.getElementById("token");
+      if (on || box && !box.value.trim()) return box && box.focus();
+      document.getElementById("how").textContent = "Connecting…";
+      Songs.connect(box ? box.value : "").then(() => { if (location.hash === "#sync") location.hash = "#songs"; }, e => { if (location.hash === "#sync") sync(why(e), true); });
+    };
+  }
+  // The songs you're learning, and one of them.
+  function songsList() {
+    if (!Songs.connected()) return location.replace("#sync");
+    app.innerHTML = `${head()}<h1 class="only">songs i'm learning</h1><div class="songs">${Songs.list() || `<p class="where">None yet. A song shows here once it is in your repo called learning.</p>`}</div>`;
+  }
+  const ragaOf = r => { const m = Ragas.NAMES.indexOf(r) + 1; return m ? toMela(m) : janya[r] ? toJanya(r) : esc(r || ""); };
   function customize() {
     if (!RaagaTheme.available) return location.replace("#settings");
     app.innerHTML = `<div class="settings">${BACK}<h1 class="heading">customize</h1><div id="looks"></div></div>`;
@@ -120,7 +154,7 @@
       <p class="s-print">The scale is not the raga. Playing its notes in order isn't how it is sung.</p>
       <p class="s-print">Songs with notation and lessons are at ${link("https://www.shivkumar.org/music/", "shivkumar.org")}, by Shivkumar Kalyanaraman. Raaga links there and copies nothing. It isn't connected with any of its sources.</p>
       <p class="s-print">The ${link("https://github.com/ivaturi/raaga", "code")} is MIT licensed. The typefaces are ${link("/fonts/Lora-OFL.txt", "Lora")}, ${link("/fonts/SpaceGrotesk-OFL.txt", "Space Grotesk")} and ${link("fonts/Inter-OFL.txt", "Inter")} (SIL Open Font License).</p>
-      <p class="s-print">Nothing you do here is counted, or sent anywhere.</p></div>`;
+      <p class="s-print">Nothing you do here is counted, or sent anywhere. If you connect GitHub, Raaga reads your songs from your own private repository there, and writes nothing.</p></div>`;
   }
 
   // The versions are read straight from CHANGELOG.md, so the history is written once.
@@ -146,15 +180,20 @@
   const named = hash => Object.keys(janya).find(f => address(f) === decodeURIComponent(hash));
   function route() {
     const hash = decodeURIComponent(location.hash.slice(1)), [, kind, m] = hash.match(/^(raga|from)-(\d+)$/) || [];
-    Wheel.leave();
+    Wheel.leave(); Songs.stop();
     scrollTo(0, 0);
     const f = named(location.hash), home = () => Wheel.show(app, open, beside, keep);
     if (facts[m] || f) Wheel.at(f ? janya[f].of : +m, f);
     if (kind === "from" && facts[m]) return from(+m);
     if (facts[m] || f) return Wheel.wide() ? home() : f ? child(f) : raga(+m);
-    ({ settings, customize, versions, sources }[hash] || home)();
+    if (hash.startsWith("song-")) return Songs.page(app, head(`<a href="#songs">‹ songs</a>`), hash.slice(5), ragaOf) || location.replace("#songs");
+    ({ songs: songsList, sync: () => sync(), settings, customize, versions, sources }[hash] || home)();
   }
   addEventListener("hashchange", route);
   Wheel.big.addEventListener("change", route);
   route();
+  // New songs show in the list and on their raga's page, and never interrupt a song or a search.
+  const look = () => Songs.refresh().then(changed => { if (changed && /^#(songs$|raga-|janya-)/.test(location.hash) && !document.querySelector(".finding")) route(); }, () => {});
+  look();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) look(); });
 })();

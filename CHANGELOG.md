@@ -2,6 +2,25 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.5.0 · Songs I'm learning (2026-12-28)
+
+**What's new for you**
+
+- The songs you're learning are in Raaga, read from your private repo called learning. Connect it once on each device, under settings, github sync.
+- Practise a song one short phrase at a time. Each note lights up on the piano keys, by itself or as you step through.
+- Hear a phrase, slower or on repeat, from any sa. Raaga remembers where you were.
+- A raga's page links to the songs you're learning in it.
+
+**What we're testing**
+
+- Does practising one phrase at a time, inside Raaga, get you playing a song?
+
+**Known gaps**
+
+- Every note sounds equally long, because the song files have no rhythm.
+- Songs are added in the repo, not in Raaga.
+- An app opened from its own Home Screen icon on an iPhone or iPad needs the token pasted there too.
+
 ## 0.4.1 · Bageshri (2026-12-27)
 
 **What's new for you**
