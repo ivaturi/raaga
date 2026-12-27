@@ -220,58 +220,54 @@ text.one.ebony { fill: #f4f2ea; }
 .to-song small { color: var(--soft); font-size: .95rem; }
 .song-page .where a { text-decoration: underline; text-decoration-color: var(--ghost); text-underline-offset: .3em; }
 .song-page h1:not(.heading) { font-size: clamp(1.45rem, 7vw, 1.8rem); }
-.practise { margin-top: .9rem; }
-#which { font-size: .95rem; }
-#which b { font-size: 1.15rem; }
-#which span { margin: 0 0 0 .7rem; }
-#phrase { display: flex; flex-wrap: wrap; align-content: center; gap: .1rem .9rem; min-height: 7.6rem; margin-left: -.4rem; }
-#phrase div { display: flex; flex-wrap: wrap; }
-#phrase button { min-width: 2.4rem; min-height: 44px; padding: .45rem .2rem .25rem; border-radius: .5rem; font: 500 1.4rem/1.15 var(--title); color: var(--soft); }
-#phrase sub { font-size: .55em; }
-#phrase small { display: block; margin-top: .2rem; font: 300 .85rem/1.3 var(--text); }
-#phrase i { padding-top: .45rem; font: 500 1.2rem/1.2 var(--title); color: var(--soft); }
-#phrase span { position: relative; }
-#phrase :is(.above, .below)::after { content: ""; position: absolute; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
-#phrase .above::after { top: -2px; }
-#phrase .below::after { bottom: -3px; }
-#phrase [aria-current] { color: var(--paper); background: var(--accent); }
+.hands { display: contents; }
+.keys { position: sticky; top: 0; z-index: 1; padding: .6rem 0 .3rem; background: var(--paper); }   /* in sight while the song scrolls */
+.song-page .board { aspect-ratio: auto; }
 .board rect.lit { fill: #e88a73; }
-.song-page .board circle.off { opacity: .4; }
-.song-page .board text.off { opacity: .95; }
+.board rect.held { fill: #efc4b6; }
+.board rect.ebony.held { fill: #9a5f50; }
 .song-page .board :is(circle, text) { transition: none; }
-.play { display: grid; grid-template-columns: 1fr 1.3fr 1.1fr; gap: .6rem; margin-top: .7rem; }
-.play button { min-height: 52px; border-radius: .9rem; font: 600 1.05rem var(--title); background: color-mix(in srgb, var(--ink) 9%, var(--paper)); }
-.play button { white-space: nowrap; }
-@media (max-width: 350px) { .play button { font-size: .95rem; } }
-.play #hear { color: var(--paper); background: var(--ink); }
-.turns { display: flex; justify-content: space-between; margin-top: .2rem; }
-.turns button { min-height: 44px; font: 500 1rem var(--title); }
-.turns button:disabled { opacity: .3; cursor: default; }
-:is(#slow, #repeat) { color: var(--soft); }
-:is(#slow, #repeat)[aria-pressed=true] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .4em; }
-.lines { margin-top: .8rem; }
-.lines > p { color: var(--soft); font-size: .95rem; }
-.lines > div { display: flex; flex-wrap: wrap; column-gap: 1.2rem; margin-bottom: .3rem; }
-.lines button { min-height: 40px; font: 500 1.05rem var(--title); }
-.lines [aria-current] { color: var(--accent); font-weight: 600; }
-.lines summary { min-height: 44px; margin-top: .4rem; line-height: 44px; color: var(--soft); cursor: pointer; }
-.lines details p { margin-bottom: .6rem; font-size: .95rem; }
-.lines details a { text-decoration: underline; text-underline-offset: .3em; }
+.switches { display: flex; gap: 1.5rem; }
+.switches button { min-height: 44px; font: 500 1rem var(--title); color: var(--soft); }
+.switches [aria-pressed=true] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .4em; }
+#sheet h2 { margin-top: 1.1rem; font: 300 .95rem var(--text); color: var(--soft); }
+.whole { display: flex; align-items: center; gap: .5rem; min-height: 44px; font: 600 1.05rem var(--title); }
+.whole svg { width: 11px; stroke: none; fill: var(--soft); }
+.whole.playing, .whole.playing svg { color: var(--accent); fill: var(--accent); }
+.line > div { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .1rem 1.1rem; margin-bottom: .5rem; }
+.phrase { min-height: 40px; padding: .1rem 0; text-align: left; scroll-margin: 13rem 0 2rem; }
+.phrase em { display: block; min-height: 1.35rem; font: 300 .85rem/1.35rem var(--text); color: var(--soft); white-space: nowrap; }
+.phrase em b { margin-right: .2rem; font-size: .95rem; font-weight: 600; color: var(--accent); }
+.phrase > span { display: flex; flex-wrap: wrap; column-gap: .5rem; font: 500 1.2rem/1.75rem var(--title); }
+.phrase i { font-style: normal; white-space: nowrap; }
+.phrase u { position: relative; display: inline-block; padding: 0 .13rem; border-radius: .3rem; text-decoration: none; }
+.phrase s { color: var(--soft); text-decoration: none; }
+.phrase sub { font-size: .55em; }
+.phrase.playing > span { color: var(--accent); }
+.phrase u.now { color: var(--paper); background: var(--accent); }
+.phrase :is(.above, .below)::after { content: ""; position: absolute; left: 38%; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.phrase .above::after { top: 0; }
+.phrase .below::after { bottom: 0; }
+.song-page summary { min-height: 44px; margin-top: 1rem; line-height: 44px; color: var(--soft); cursor: pointer; }
+.song-page details p { margin-bottom: .6rem; font-size: .95rem; }
+.song-page details a { text-decoration: underline; text-underline-offset: .3em; }
 #token { width: 100%; min-height: 44px; margin-top: .8rem; border: 0; border-bottom: 1px solid var(--ghost); border-radius: 0; background: none; color: var(--ink); font: 300 1rem var(--text); }
 @media (min-width: 700px) and (min-height: 600px) {
   .songs { margin-top: 2rem; }
-  .practise { margin-top: 2rem; }
-  #phrase { min-height: 8rem; }
-  .play { margin-top: 1.3rem; }
-  .turns { margin-top: .6rem; }
-  .lines { margin-top: 2rem; }
+  .keys { padding-top: 1.4rem; }
+  .phrase { scroll-margin-top: 20rem; }
+  #sheet h2 { margin-top: 1.8rem; }
+  .line > div { gap: .3rem 1.6rem; margin-bottom: 1rem; }
 }
-/* On an iPad on its side: the song and its lines at the left, the phrase at the right. */
+/* On an iPad on its side: the keys stay at the left, and the song is at the right. */
 @media (min-width: 1000px) and (min-height: 600px) and (orientation: landscape) {
   #app:has(> .song-page) { max-width: 84rem; }
-  .song-page { display: grid; grid-template: auto auto 1fr / 2fr 3fr; column-gap: 4.5rem; }
+  .song-page { display: grid; grid-template: auto auto 1fr / 5fr 7fr; column-gap: 4.5rem; }
   .song-page .top { grid-column: 1 / 3; }
-  .song-page .about-song { grid-area: 2 / 1; margin-top: 1rem; }
-  .song-page .lines { grid-area: 3 / 1; }
-  .song-page .practise { grid-area: 2 / 2 / 4 / 3; margin-top: 1rem; }
+  .hands { display: block; grid-area: 2 / 1 / 4 / 2; position: sticky; top: 1.5rem; align-self: start; margin-top: 1rem; }
+  .keys { position: static; }
+  #sheet { grid-area: 2 / 2; }
+  #sheet > div:first-child h2 { margin-top: 1rem; }
+  .song-page details { grid-area: 3 / 2; }
+  .phrase { scroll-margin-top: 4rem; }
 }
