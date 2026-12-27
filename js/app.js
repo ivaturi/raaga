@@ -23,7 +23,7 @@
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-tab]");
     if (!b || b.dataset.tab === tab) return;
-    tab = b.dataset.tab; Piano.close(); again();
+    tab = b.dataset.tab; again();
     document.querySelector(`[data-tab=${tab}]`).focus({ preventScroll: true });
   });
   let whole = 0;   // the raga whose janya ragas are all shown
@@ -69,7 +69,7 @@
 
   // The page beside the wheel, on an iPad on its side. to: a raga's number, or a janya raga's name. The janya ragas stand under the wheel, so they aren't repeated here.
   function beside(el, to) {
-    Piano.close(); again = () => beside(el, to);
+    again = () => beside(el, to);
     if (janya[to]) el.innerHTML = `<p class="where">janya of ${toMela(janya[to].of)}</p><h1>${to}</h1>${tabs()}${born(to)}`;
     else {
       const c = Ragas.chakra(to), k = facts[to];
@@ -142,7 +142,7 @@
   const named = hash => Object.keys(janya).find(f => address(f) === decodeURIComponent(hash));
   function route() {
     const hash = decodeURIComponent(location.hash.slice(1)), [, kind, m] = hash.match(/^(raga|from)-(\d+)$/) || [];
-    Wheel.leave(); Piano.close();
+    Wheel.leave();
     scrollTo(0, 0);
     const f = named(location.hash), home = () => Wheel.show(app, open, beside, keep);
     if (facts[m] || f) Wheel.at(f ? janya[f].of : +m, f);
