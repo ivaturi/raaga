@@ -108,7 +108,7 @@
       : joined === "first" ? `Where letters join, the last one usually counts. ${n[0].toUpperCase() + n.slice(1)} is one of the few names where an earlier one does: in ${at.says} it is ${at.letter}.`
       : m === 20 ? "The ta in this name is read as Tha, the hard one with a breath. As plain Ta it would give 10." : "";
     const from = [...RULE, ...joined ? [JOINED] : [], ...joined === "first" || m === 20 ? [wheelOf(n)] : []];
-    app.innerHTML = `${head(`<a href="#raga-${m}">‹ ${n}</a>`)}<h1 class="only">katapayadi</h1>
+    app.innerHTML = `${head(`<a href="#raga-${m}">‹ raga ${m}</a>`)}<h1 class="only">katapayadi</h1>
       <div class="kata"><p>The first two syllables of a melakarta's name give its number. Each stands for a figure, and the two are read backwards.</p>
       <p class="spell"><b>${says[0]}</b><b>${says[1]}</b><span>${n.slice(says.join("").length)}</span></p>
       <p class="sum">${two[0].figure} and ${two[1].figure}, backwards: <b>${two[1].figure}${two[0].figure}</b></p>
