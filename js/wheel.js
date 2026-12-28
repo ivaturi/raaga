@@ -3,7 +3,7 @@
 const Wheel = (() => {
   const big = matchMedia("(min-width: 1000px) and (min-height: 600px) and (orientation: landscape)");   // an iPad on its side, as in style.css
   const pad = matchMedia("(min-width: 700px) and (min-height: 600px)");   // any tablet, as in style.css: smaller letters, more room around them
-  const TOP = 44, HX = 86, HY = 220, STEP = 17;   // the hub, and the degrees between two names. TOP: how much is cut off above on an iPad on its side
+  const TOP = 44, HX = 86, HY = 220, STEP = 17, OUT = 107;   // the hub, the degrees between two names, and how far out the names start, right after their numbers. TOP: how much is cut off above on an iPad on its side
   const { name, janya, facts, PAIRS, CHAKRAS } = Ragas;
   const family = m => facts[m].family || [];
   const wrap = k => ((k - 1) % 72 + 72) % 72 + 1;
@@ -28,7 +28,7 @@ const Wheel = (() => {
   // Where the line down to the janya ragas stands: at the right edge, or, on a tablet, right after the longest of the names that it passes.
   function trunk() {
     if (!pad.matches) return 352;
-    const ends = [0, 1, 2].map(off => { const t = $("wheel").querySelector(`[data-k="${Math.round(place) + off}"] text`); return HX + Math.cos(off * STEP * Math.PI / 180) * (98 + t.getComputedTextLength()); });
+    const ends = [0, 1, 2].map(off => { const t = $("wheel").querySelector(`[data-k="${Math.round(place) + off}"] .name`); return HX + Math.cos(off * STEP * Math.PI / 180) * (OUT + t.getComputedTextLength()); });
     return +Math.min(352, Math.max(...ends) + 10).toFixed(1);
   }
   // The janya ragas of the raga in the middle, at the lower right. One that was searched for hangs right under its parent.
@@ -73,13 +73,13 @@ const Wheel = (() => {
   function draw() {
     if (!$("wheel")) return;
     if (lit && janya[lit].of !== mela) lit = null;
-    const middle = Math.round(place), x = HX + 98, w = wide(), under = !w && !lit && !gliding && !turning && family(mela).length;
+    const middle = Math.round(place), x = HX + OUT, w = wide(), under = !w && !lit && !gliding && !turning && family(mela).length;
     let svg = "";
     for (let k = middle - 5; k <= middle + 5; k++) {
       const n = name(wrap(k)), off = k - place, near = Math.max(0, 1 - Math.abs(off));
       const fit = (354 - x) / (n.length * .575 + (n.match(/m/g) || []).length * .3), size = Math.min(fit, (pad.matches ? 17 : 25) * (.68 + .32 * near));
       const hidden = w ? off > 2.5 || off < -3.5 : lit && off > .5 || under && off > 2.5;   // where the branch hangs
-      svg += `<g data-k="${k}" transform="rotate(${(off * STEP).toFixed(2)} ${HX} ${HY})" opacity="${hidden ? 0 : Math.max(.12, 1 - Math.abs(off) * .15).toFixed(2)}"><rect x="${x}" y="${HY - 20}" width="${354 - x}" height="40" fill="transparent"/><text class="name" x="${x}" y="${(HY + size * .33).toFixed(1)}" font-size="${size.toFixed(1)}" font-weight="${near > .5 ? 600 : 400}">${n}</text></g>`;
+      svg += `<g data-k="${k}" transform="rotate(${(off * STEP).toFixed(2)} ${HX} ${HY})" opacity="${hidden ? 0 : Math.max(.12, 1 - Math.abs(off) * .15).toFixed(2)}"><rect x="${x - 17}" y="${HY - 20}" width="${371 - x}" height="40" fill="transparent"/><text class="num" x="${x - 4.5}" y="${HY + 3}" font-size="${pad.matches ? 7.5 : 9}">${wrap(k)}</text><text class="name" x="${x}" y="${(HY + size * .33).toFixed(1)}" font-size="${size.toFixed(1)}" font-weight="${near > .5 ? 600 : 400}">${n}</text></g>`;
     }
     const c = Ragas.chakra(mela);
     $("chakra").innerHTML = `<b>${CHAKRAS[c]}</b><span>chakra ${c + 1} · raga ${mela}</span>`;
