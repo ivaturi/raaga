@@ -73,6 +73,10 @@ assert.deepEqual(played.phrases.map(p => p.groups.length), [3, 2]);
 assert.deepEqual(played.phrases.flatMap(p => p.list.map(n => n.held)), [false, false, true, false, false, false, true]);
 assert.deepEqual(played.sources, [["a", "https://example.com/"]], "only real links");
 for (let m = 1; m <= 72; m++) assert.deepEqual(Songs.read(song([written(m)])).phrases[0].list.slice(0, -1).map(n => n.key), R.scale(m).slice(0, -1).map(s => s[2]), `${m}: the same keys as on its page`);
+const chorded = chords => Songs.read(song(["S R2", "P"]).replace('"phrases"', `"chords":${JSON.stringify(chords)},"phrases"`));
+assert.deepEqual(chorded(["M1 major", "S minor"]).phrases.map(p => p.chord.keys), [[-7, -3, 0], [-12, -9, -5]], "its chords, below sa");
+assert.throws(() => chorded(["M1 major"]), "a phrase without its chord");
+assert.throws(() => chorded(["M1 loud", "S minor"]), "no such chord");
 for (const wrong of ["", "S  | | P", "X", "R", "S1", "M4", "S~'"]) assert.throws(() => Songs.read(song([wrong])), `"${wrong}" isn't a phrase`);
 for (const wrong of [song([]), song(["S"], { title: "" }), song(["S"], { raga: undefined }), "{}", "no"]) assert.throws(() => Songs.read(wrong), wrong);
 

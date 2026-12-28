@@ -2,6 +2,24 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.6.0 · Whole songs, with chords (2026-12-28)
+
+**What's new for you**
+
+- A song you're learning stands on one page, written out in swaras. Tap a line to hear all of it, or tap one phrase.
+- The piano keys show their swaras, and stay in sight while you scroll.
+- Chords for the left hand stand above the phrases where they change, with their swaras. They play along and show on the keys, and you can switch them off.
+- It plays nearly twice as fast as before. "Slower" gives the old pace.
+
+**What we're testing**
+
+- With whole lines and chords in sight, can you play a song by ear and use the page only to check?
+
+**Known gaps**
+
+- Every note still sounds equally long, because the song files have no rhythm.
+- The chords of a song are only as good as its file. The page says so when they are a suggestion.
+
 ## 0.5.0 · Songs I'm learning (2026-12-28)
 
 **What's new for you**

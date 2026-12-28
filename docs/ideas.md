@@ -13,4 +13,5 @@ New ideas land here, never in the release in progress. Reviewed at each release.
 | 2026-12-27 | Saving progress outside the app |
 | 2026-12-27 | The 28 janya ragas still left out, because Karnatik's raga pages don't have them or give no clear scale: find a second source for each |
 | 2026-12-27 | Huseni, hamir kalyani and saranga, once a clear scale is found for them |
+| 2026-12-28 | A recorded piano for the notes of a song. [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) is free to use with its author's name (CC BY 3.0), and takes about 600 KB |
 | 2026-12-27 | Movie songs for the janya ragas, perhaps with links to [swarams.com](https://www.swarams.com/ragas). It names no sources of its own, so each song needs a second one |
