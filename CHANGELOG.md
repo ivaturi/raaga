@@ -2,6 +2,20 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.7.1 · Numbers on the wheel (2026-12-28)
+
+**What's new for you**
+
+- Each name on the wheel has its melakarta number beside it, small and faint.
+
+**What we're testing**
+
+- Do the numbers help you place a raga among the 72, without drawing your eye from the names?
+
+**Known gaps**
+
+- On an iPhone, the longest names are slightly smaller, to make room for the number.
+
 ## 0.7.0 · Katapayadi (2026-12-28)
 
 **What's new for you**
