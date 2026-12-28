@@ -35,6 +35,8 @@
   const notes = m => row("notes", `<span class="swaras">${Ragas.scale(m).map(swara).join(" ")}</span>`);
   const basics = m => { const k = facts[m]; return `${notes(m)}${row("important", important(m))}${row("mood", k.mood && and(k.mood))}${row("time", k.time)}${row("moves", k.moves)}`; };
   const twin = m => row("with other ma", toMela(m > 36 ? m - 36 : m + 36));
+  // Its number, read from its own name.
+  const count = m => row("number", `<a class="count" href="#katapayadi-${m}">${Katapayadi.read(m).two.map(s => `${s.says} <b>${s.figure}</b>`).join(", ")}, so <b>${m}</b></a>`);
   const title = m => `<h1 class="${name(m).length > 19 ? "long" : ""}">${name(m)}</h1>`;
 
   function raga(m) {
@@ -44,7 +46,7 @@
       <div class="basics">${tab === "piano" ? played(m, notes(m)) : `
         <dl class="facts">${basics(m)}</dl>
         <dl class="facts heard">${row("learning", Songs.of(name(m)))}${row("songs", songs(k.songs))}${row("movies", songs(k.films))}</dl>
-        <dl class="facts">${row("janya ragas", names(all ? family : family.slice(0, 6), all ? "" : ` <button id="all" type="button">and ${family.length - 6} more</button>`))}${twin(m)}</dl>`}
+        <dl class="facts">${row("janya ragas", names(all ? family : family.slice(0, 6), all ? "" : ` <button id="all" type="button">and ${family.length - 6} more</button>`))}${twin(m)}${count(m)}</dl>`}
       </div>
       <nav class="foot">${m > 1 ? `<a href="#raga-${m - 1}" aria-label="${name(m - 1)}">‹ ${m - 1}</a>` : "<span></span>"}<a href="#from-${m}">sources</a>${m < 72 ? `<a href="#raga-${m + 1}" aria-label="${name(m + 1)}">${m + 1} ›</a>` : "<span></span>"}</nav>`;
     const more = document.getElementById("all");
@@ -75,7 +77,7 @@
     else {
       const c = Ragas.chakra(to), k = facts[to];
       el.innerHTML = `<p class="where"><b>${Ragas.CHAKRAS[c]}</b> chakra ${c + 1} · raga ${to}</p>${title(to)}${tabs()}
-        ${tab === "piano" ? played(to, notes(to)) : `<dl class="facts">${basics(to)}${twin(to)}${row("learning", Songs.of(name(to)))}</dl>
+        ${tab === "piano" ? played(to, notes(to)) : `<dl class="facts">${basics(to)}${twin(to)}${count(to)}${row("learning", Songs.of(name(to)))}</dl>
         <div class="sung">${[["songs", k.songs], ["movies", k.films]].map(([t, list]) => list ? `<dl><dt>${t}</dt><dd>${songs(list)}</dd></dl>` : "").join("")}</div>`}
         <p class="end"><a href="#from-${to}">sources</a></p>`;
     }
@@ -95,6 +97,25 @@
   function from(m) {
     app.innerHTML = `${head(`<a href="#raga-${m}">‹ ${name(m)}</a>`)}<h1 class="only">sources</h1>
       <dl class="cited">${facts[m].cited.map(([what, where]) => `<dt>${what}</dt><dd>${where.map(([n, u]) => link(u, n)).join(" ")}</dd>`).join("")}</dl>`;
+  }
+
+  // How the first two syllables of its name give its number.
+  const RULE = [["Karnatik", "https://karnatik.com/melas.shtml"], ["Wikipedia", "https://en.wikipedia.org/wiki/Katapayadi_system"]];
+  const JOINED = ["Eviolinguru", "https://www.eviolinguru.com/kadapayadi-sutra.html"], wheelOf = n => ["Raagawheel", `https://raagawheel.com/raga/${n}`];
+  function katapayadi(m) {
+    const { two, joined, at } = Katapayadi.read(m), n = name(m), used = two.map(s => s.letter), says = two.map(s => s.says);
+    const note = joined === "last" ? `Where letters join, as in ${at.says}, the last one counts: ${at.letter}.`
+      : joined === "first" ? `Where letters join, the last one usually counts. ${n[0].toUpperCase() + n.slice(1)} is one of the few names where an earlier one does: in ${at.says} it is ${at.letter}.`
+      : m === 20 ? "The ta in this name is read as Tha, the hard one with a breath. As plain Ta it would give 10." : "";
+    const from = [...RULE, ...joined ? [JOINED] : [], ...joined === "first" || m === 20 ? [wheelOf(n)] : []];
+    app.innerHTML = `${head(`<a href="#raga-${m}">‹ ${n}</a>`)}<h1 class="only">katapayadi</h1>
+      <div class="kata"><p>The first two syllables of a melakarta's name give its number. Each stands for a figure, and the two are read backwards.</p>
+      <p class="spell"><b>${says[0]}</b><b>${says[1]}</b><span>${n.slice(says.join("").length)}</span></p>
+      <p class="sum">${two[0].figure} and ${two[1].figure}, backwards: <b>${two[1].figure}${two[0].figure}</b></p>
+      ${note && `<p class="note">${note}</p>`}
+      <table><tr>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(f => `<th scope="col"${two.some(s => s.figure === f) ? ` class="on"` : ""}>${f}</th>`).join("")}</tr>${Katapayadi.ROWS.map(r => `<tr>${[...Array(10).keys()].map(i => `<td${used.includes(r[i]) ? ` class="on"` : ""}>${r[i] || ""}</td>`).join("")}</tr>`).join("")}</table>
+      <p class="note">Vowels don't change the figure: ka, ki and ko are all 1. A capital is the hard sound, with the tongue curled back.</p>
+      <p class="note">${from.map(([w, u]) => link(u, w)).join(" ")}</p></div>`;
   }
 
   const setting = (to, text, note = "") => `<a class="s-row" href="${to}"><span>${text}</span><span class="s-note">${note} →</span></a>`;
@@ -186,6 +207,8 @@
     if (facts[m] || f) Wheel.at(f ? janya[f].of : +m, f);
     if (kind === "from" && facts[m]) return from(+m);
     if (facts[m] || f) return Wheel.wide() ? home() : f ? child(f) : raga(+m);
+    const k = hash.match(/^katapayadi-(\d+)$/);
+    if (k && facts[k[1]]) return Wheel.at(+k[1]), katapayadi(+k[1]);
     if (hash.startsWith("song-")) return Songs.page(app, head(`<a href="#songs">‹ songs</a>`), hash.slice(5), ragaOf) || location.replace("#songs");
     ({ songs: songsList, sync: () => sync(), settings, customize, versions, sources }[hash] || home)();
   }
