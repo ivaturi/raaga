@@ -1,6 +1,6 @@
 # Vision and principles
 
-Look up any of the 72 melakartas, or a janya raga you've heard of, and see its notes, also on a piano from any sa, the chords they make, what is known about it and where that comes from.
+Look up any of the 72 melakartas, or a janya raga you've heard of, and see its notes, also on a piano from any sa, the chords they make, how its name gives its number, what is known about it and where that comes from.
 
 **What it isn't for now:** a course with lessons and quizzes. It also isn't a catalogue of every raga, or a server app.
 

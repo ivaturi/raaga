@@ -2,6 +2,23 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.7.0 · Katapayadi (2026-12-28)
+
+**What's new for you**
+
+- The page of each of the 72 shows how its name gives its number: di 8, vya 4, so 48 for divyamani.
+- Tap that line for the katapayadi scheme: the rule, and the table of letters with that raga's two lit up.
+- Seven names don't follow the plain rule, chakravakam among them. Their pages say what to read instead.
+
+**What we're testing**
+
+- With the letters in sight, do you start to work out a raga's number from its name?
+
+**Known gaps**
+
+- The table is in English letters, not in an Indian script.
+- On an iPhone, ragas 15, 22 and 29 now scroll a little.
+
 ## 0.6.0 · Whole songs, with chords (2026-12-28)
 
 **What's new for you**

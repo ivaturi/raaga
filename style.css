@@ -94,6 +94,22 @@ h1.only { margin-top: .4rem; }
 .cited dd { font-size: .98rem; color: var(--soft); }
 .cited a { display: inline-block; margin-right: 1rem; padding: .35rem 0; }
 
+/* How a name gives its number */
+.count b { font-weight: 600; }
+.kata { margin-top: 1rem; line-height: 1.5; }
+.spell { margin-top: 1.8rem; font: 600 clamp(1.3rem, 6.6vw, 2rem)/1.3 var(--title); }
+.spell b { font-weight: inherit; color: var(--accent); }
+.spell b + b { margin-left: .28em; }
+.spell span { color: var(--soft); font-weight: 400; }
+.sum { margin-top: .2rem; font-size: 1.15rem; }
+.sum b { font-weight: 600; }
+.kata .note { margin-top: 1rem; color: var(--soft); font-size: .95rem; }
+.kata .note a { display: inline-block; margin-right: 1rem; padding: .35rem 0; text-decoration: underline; text-decoration-color: var(--ghost); text-underline-offset: .3em; }
+.kata table { width: 100%; margin-top: 1.6rem; border-collapse: collapse; table-layout: fixed; text-align: center; }
+.kata th { padding-bottom: .5rem; font: 600 1.05rem var(--title); }
+.kata td { height: 2.3rem; font-size: clamp(.74rem, 3.3vw, 1rem); color: var(--soft); }
+.kata .on { color: var(--accent); font-weight: 700; }
+
 /* For when /settings.css can't be loaded */
 .s-row { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
 .s-print { margin-top: .9rem; }

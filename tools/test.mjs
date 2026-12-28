@@ -56,6 +56,14 @@ for (const of of [...R.NAMES.map((_, i) => i + 1), ...Object.keys(R.janya)]) {
 assert.deepEqual(R.chords(29).map(c => c.chords.map(x => x[0]).join()), ["major", "minor", "minor", "major", "major", "minor", "diminished"]);
 assert.deepEqual(R.chords("mohanam").flatMap(c => c.chords.map(([kind, notes]) => kind + " " + notes.map(s => s.l + s.n).join(" "))), ["major S G3 P", "minor D2 S G3"]);
 
+// Katapayadi: the first two syllables of every name give its number
+const K = require("../js/katapayadi.js");
+for (let m = 1; m <= 72; m++) {
+  const { two, number } = K.read(m);
+  assert.equal(number, m, `${R.name(m)} gives its number`);
+  assert.ok(R.name(m).startsWith(two.map(s => s.says).join("")), `${R.name(m)} starts with its syllables`);
+}
+
 // Finding: every name finds itself first, and the usual spellings find theirs
 for (const [i, n] of R.NAMES.entries()) assert.equal(R.matches(n)[0].m, i + 1, n);
 for (const f of Object.keys(R.janya)) assert.equal(R.matches(f)[0].f, f, f);
