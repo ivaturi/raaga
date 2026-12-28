@@ -1,7 +1,7 @@
 // The pages: the wheel, a raga, a janya raga, the songs you're learning, where the facts come from, settings, versions and sources.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.6.0";
+  const VERSION = "0.7.0";
   const { name, janya, facts } = Ragas;
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   // js/theme.js adds the app's name and the sun to every header.
@@ -168,6 +168,7 @@
     app.innerHTML = `<div class="settings">${BACK}<h1 class="heading">sources</h1>
       <p class="s-print">Every line on the page of one of the 72 has two sources that agree, or it is left out. The important notes need only one, and its name stands beside them. "Sources" at the foot of each page lists them, with links.</p>
       <p class="s-print">The notes of the 72 follow from their numbers. Their names are those of the sampurna scheme, the usual one today. Spellings vary.</p>
+      <p class="s-print">The first two syllables of each of the 72 names give its number, by the katapayadi scheme. The letters and their figures are those of ${link("https://karnatik.com/melas.shtml", "Karnatik")} and ${link("https://en.wikipedia.org/wiki/Katapayadi_system", "Wikipedia")}. Which of two joined letters counts follows ${link("https://www.eviolinguru.com/kadapayadi-sutra.html", "Eviolinguru")} and ${link("https://raagawheel.com/katapayadi", "Raagawheel")}.</p>
       <p class="s-print">The way up and down of most janya ragas is the same in two sources, both named on the page. Where ${link("https://en.wikipedia.org/wiki/List_of_Janya_ragas", "Wikipedia's list")} and ${link("https://karnatik.com/ragas.shtml", "Karnatik")} differ, the page follows Karnatik and says so. A raga that Karnatik doesn't describe is left out, unless another source agrees with Wikipedia. Musicians and books do differ, so a scale here is one accepted form, not the only one.</p>
       <p class="s-print">A janya raga is marked as Hindustani when two sources call it that, or say that Carnatic music took it from there. Both are named on its page. Carnatic musicians sing these ragas too, and may sing them differently. No mark means only that the sources we found don't settle it.</p>
       <p class="s-print">On the piano, each note stands on one of ${link("https://en.wikipedia.org/wiki/Melakarta", "the twelve semitones")} from sa to sa, which are the keys of ${link("https://karnatik.com/melas.shtml", "a piano")}. A few notes with different names share a key, such as R<sub>2</sub> and G<sub>1</sub>.</p>
