@@ -2,6 +2,25 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
+## 0.8.0 · Staff notes on the piano (2026-12-30)
+
+**What's new for you**
+
+- On a raga's piano, each key shows its note as sheet music writes it, above the swara. It follows the sa you choose.
+- Each swara has its own line or space on the staff, so R3 and G2 look different though they share a key.
+- A black key is now called what the staff says: R1 from C is D♭, where it was C♯.
+
+**What we're testing**
+
+- Do you start to know a swara by its place on the staff, without a lesson?
+
+**Known gaps**
+
+- The staff has no clef. It is always the treble one, for the right hand.
+- A few swaras need a double sign, such as G1 from C: E with two flats, on the D key.
+- On an iPhone, more of the piano pages scroll a little, because the keys are taller. They stay in sight.
+- The songs you're learning have no staff notes on their keys.
+
 ## 0.7.1 · Numbers on the wheel (2026-12-28)
 
 **What's new for you**

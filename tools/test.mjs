@@ -46,6 +46,18 @@ for (const f of Object.keys(R.janya)) {
 }
 assert.deepEqual(R.keys("bhairavi").filter(k => k.way).map(k => k.l + k.n + k.way), ["D1down", "D2up"]);
 
+// On the staff: each swara has the next line or space, and its letter and sign lead back to its key, from any sa
+for (let sa = 0; sa < 12; sa++) for (const of of [...R.NAMES.map((_, i) => i + 1), ...Object.keys(R.janya)]) for (const s of R.keys(of)) {
+  const { step, letter, sign } = R.staff(s, sa), from = R.staff({ l: "S", key: 0 }, sa).step;
+  assert.equal(step - from, s.key === 12 ? 7 : "SRGMPDN".indexOf(s.l), `${of}: ${s.l}${s.n} has its own place`);
+  assert.equal(({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[letter] + sign + 24) % 12, (s.key + sa) % 12, `${of}: ${s.l}${s.n} from ${sa}`);
+  assert.ok(Math.abs(sign) < 3 && step >= -2 && step <= 11, `${of}: ${s.l}${s.n} fits the staff`);
+}
+const onStaff = (of, sa) => R.keys(of).map(s => R.staff(s, sa)).map(({ letter, sign }) => letter + (sign < 0 ? "b".repeat(-sign) : "#".repeat(sign))).join(" ");
+assert.equal(onStaff(15, 0), "C Db E F G Ab B C");
+assert.equal(onStaff(29, 2), "D E F# G A B C# D");
+assert.equal(onStaff(1, 0), "C Db Ebb F G Ab Bbb C");
+
 // Chords: worked out here a second way, from which semitones are heard on each way
 const KINDS = { major: [0, 4, 7], minor: [0, 3, 7], diminished: [0, 3, 6], augmented: [0, 4, 8] };
 for (const of of [...R.NAMES.map((_, i) => i + 1), ...Object.keys(R.janya)]) {

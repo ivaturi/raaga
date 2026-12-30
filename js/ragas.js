@@ -23,6 +23,13 @@ const Ragas = (() => {
     return [...heard(of)].map(s => ({ l: s[0], n: s[1] || "", key: ABOVE[s[0]] + +(s[1] || 0), way: !down.has(s) ? "up" : !up.has(s) ? "down" : "" }))
       .concat({ l: "S", n: "", key: 12, way: "" }).sort((a, b) => a.key - b.key);
   }
+  // Where sheet music writes a swara: each has a line or space of its own, the next one up from the swara before it, and a sign when its key isn't the plain one there.
+  // sa: 0 to 11, from C. step: lines and spaces above the lowest line of the treble staff, where C is -2. sign: 1 for a sharp, -1 for a flat, 2 and -2 for two of them.
+  const LETTER = [0, 0, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6], PLAIN = [0, 2, 4, 5, 7, 9, 11];   // which of C D E F G A B sa is called by; the key of each letter
+  function staff(s, sa) {
+    const at = LETTER[sa] + "SRGMPDN".indexOf(s.l) + (s.key === 12 ? 7 : 0);
+    return { step: at - 2, letter: "CDEFGAB"[at % 7], sign: s.key + sa - PLAIN[at % 7] - 12 * Math.floor(at / 7) };
+  }
   // The chords of three notes that start on each note, as [kind, its notes]. All three have to be heard going up, or all three coming down.
   const KINDS = [["major", 4, 7], ["minor", 3, 7], ["diminished", 3, 6], ["augmented", 4, 8]];
   function chords(of) {
@@ -60,6 +67,6 @@ const Ragas = (() => {
     const found = by(n => n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 9, 2);
     return found.length || q.length < 4 ? found : by(n => apart(q, n), Math.max(1, q.length / 4));
   }
-  return { NAMES, CHAKRAS, PAIRS, name, chakra, scale, swaras, heard, keys, chords, close, matches, janya, facts: facts.melas };
+  return { NAMES, CHAKRAS, PAIRS, name, chakra, scale, swaras, heard, keys, staff, chords, close, matches, janya, facts: facts.melas };
 })();
 if (typeof module !== "undefined") module.exports = Ragas;

@@ -179,7 +179,6 @@ h1.only { margin-top: .4rem; }
 
 /* The piano. Its keys are ivory and black in every theme. */
 .piano { position: sticky; top: 0; z-index: 1; width: 100%; padding-bottom: .4rem; background: var(--paper); }   /* in sight while the chords scroll */
-.board { aspect-ratio: 342 / 139; }
 .board svg { display: block; width: 100%; stroke: none; }
 .board text { font-family: var(--title); font-weight: 600; text-anchor: middle; }
 .board rect { stroke: #6d7678; stroke-width: 1; }
@@ -193,17 +192,24 @@ circle.one.ebony, .way.ebony { stroke: #f4f2ea; }
 text.one.ivory { fill: #20272a; }
 text.one.ebony { fill: #f4f2ea; }
 .way { fill: none; stroke-width: 1.5; }
+.staff { opacity: .68; }   /* quieter than the swara */
+.staff path { fill: none; stroke-width: .6; }
+.staff .sign { stroke-width: 1.05; }
+.staff.ivory path { stroke: #20272a; }
+.staff.ivory ellipse { fill: #20272a; }
+.staff.ebony path { stroke: #f4f2ea; }
+.staff.ebony ellipse { fill: #f4f2ea; }
 .board .key { fill: var(--soft); font-weight: 500; }
 .piano + .facts { margin-top: 1.4rem; }
 .board { overflow: hidden; }
 .board svg { overflow: visible; }
 .board rect { cursor: pointer; }
-.board :is(circle, text, path) { pointer-events: none; }
+.board :is(circle, text, path, ellipse) { pointer-events: none; }
 .said { margin-top: .35rem; color: var(--soft); font-size: .9rem; }
 .said b { margin-right: .5rem; font: 600 1rem var(--title); color: var(--ink); }
 .said span { display: inline-block; margin-right: 1.1rem; }
 
-.board :is(circle, text, path) { transition: opacity .2s; }
+.board :is(circle, text, path, .staff) { transition: opacity .2s; }
 .board .off { opacity: .22; }
 
 /* Chords */
@@ -239,7 +245,6 @@ text.one.ebony { fill: #f4f2ea; }
 .song-page h1:not(.heading) { font-size: clamp(1.45rem, 7vw, 1.8rem); }
 .hands { display: contents; }
 .keys { position: sticky; top: 0; z-index: 1; padding: .6rem 0 .3rem; background: var(--paper); }   /* in sight while the song scrolls */
-.song-page .board { aspect-ratio: auto; }
 .board rect.lit { fill: #e88a73; }
 .board rect.held { fill: #efc4b6; }
 .board rect.ebony.held { fill: #9a5f50; }

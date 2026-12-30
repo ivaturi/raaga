@@ -14,7 +14,7 @@ Run locally: `python3 -m http.server` and open it in a browser. The themes and t
 ## How it's put together
 
 - `js/facts.js`: the facts, each with its sources.
-- `js/ragas.js`: the scale of each number, its keys, the chords its notes make, the ragas close to one, and finding by name.
+- `js/ragas.js`: the scale of each number, its keys, its notes on the staff, the chords its notes make, the ragas close to one, and finding by name.
 - `js/katapayadi.js`: how the first two syllables of each of the 72 names give its number.
 - `js/piano.js`: the piano keys, from any sa, and the chords on them.
 - `js/songs.js`: the songs you're learning, read from your own private repository, and the screen to practise them, with the whole song in swaras.
