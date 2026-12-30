@@ -1,7 +1,7 @@
 // The pages: the wheel, a raga, a janya raga, the songs you're learning, where the facts come from, settings, versions and sources.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.7.1";
+  const VERSION = "0.8.0";
   const { name, janya, facts } = Ragas;
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   // js/theme.js adds the app's name and the sun to every header.
@@ -15,11 +15,11 @@
   const slug = f => f.replaceAll(" ", "-"), toJanya = f => `<a href="#janya-${slug(f)}">${f}</a>`;
   const names = (fs, more = "") => fs && fs.length ? `<span class="names">${fs.map(toJanya).join(" ")}${more}</span>` : "";
   const songs = list => (list || []).map(([title, by, notation]) => `<span class="song">${notation ? link(notation, title) : title}<small>${by}</small></span>`).join("");
-  // The same raga in tabs: what is known about it, and its notes on an instrument. The tab stays open from one raga to the next.
-  const TABS = ["about", "piano"];
+  // The same raga in tabs: what is known about it, and its scale and its chords on a piano. The tab stays open from one raga to the next.
+  const TABS = ["about", "scale", "chords"];
   let tab = TABS[0], again = () => {};   // again: draws the page that is open once more, in the tab that was chosen
   const tabs = () => `<div class="tabs" role="group" aria-label="show">${TABS.map(t => `<button type="button" data-tab="${t}" aria-pressed="${t === tab}">${t}</button>`).join("")}</div>`;
-  const played = (to, lines) => `${Piano.html(to)}<dl class="facts">${lines}</dl>${Piano.chords(to)}`;
+  const played = to => tab === "scale" ? Piano.written(to) + Piano.html(to) : Piano.html(to, true) + Piano.chords(to);
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-tab]");
     if (!b || b.dataset.tab === tab) return;
@@ -43,7 +43,7 @@
     const k = facts[m], family = k.family || [], all = whole === m || family.length < 8;
     again = () => raga(m);
     app.innerHTML = `${head()}<p class="where">${m} · ${Ragas.CHAKRAS[Ragas.chakra(m)]}</p>${title(m)}${tabs()}
-      <div class="basics">${tab === "piano" ? played(m, notes(m)) : `
+      <div class="basics">${tab !== "about" ? played(m) : `
         <dl class="facts">${basics(m)}</dl>
         <dl class="facts heard">${row("learning", Songs.of(name(m)))}${row("songs", songs(k.songs))}${row("movies", songs(k.films))}</dl>
         <dl class="facts">${row("janya ragas", names(all ? family : family.slice(0, 6), all ? "" : ` <button id="all" type="button">and ${family.length - 6} more</button>`))}${twin(m)}${count(m)}</dl>`}
@@ -59,7 +59,7 @@
   const north = f => janya[f].hindustani ? "hindustani raga" : "";   // the tag beside or above its name
   function born(f, parent = "") {
     const c = janya[f], { same, one } = Ragas.close(f);
-    if (tab === "piano") return played(f, ways(c));
+    if (tab !== "about") return played(f);
     const visitors = [...Ragas.heard(f)].filter(n => !Ragas.swaras(c.of).has(n));
     return `<dl class="facts">${ways(c)}${row(visitors.length > 1 ? "visitors" : "visitor", visitors.length && `${and(visitors.map(swara))}<small>not among its parent's notes</small>`)}${parent}${row("tradition", c.hindustani && `hindustani, sung in carnatic music too<small>say ${and(c.hindustani.map(([n, u]) => link(u, n.toLowerCase())))}</small>`)}${row("same notes", names(same))}${row("one note apart", names(one.slice(0, 5)))}${row("learning", Songs.of(f))}${row("songs", c.sung && link(c.sung, "at shivkumar.org"))}${row("sources", `<span class="names">${c.cited.map(([n, u]) => link(u, n)).join(" ")}</span>${c.differs ? `<small>${link(c.differs[1], c.differs[0])} differs</small>` : ""}`)}</dl>`;
   }
@@ -77,7 +77,7 @@
     else {
       const c = Ragas.chakra(to), k = facts[to];
       el.innerHTML = `<p class="where"><b>${Ragas.CHAKRAS[c]}</b> chakra ${c + 1} · raga ${to}</p>${title(to)}${tabs()}
-        ${tab === "piano" ? played(to, notes(to)) : `<dl class="facts">${basics(to)}${twin(to)}${count(to)}${row("learning", Songs.of(name(to)))}</dl>
+        ${tab !== "about" ? played(to) : `<dl class="facts">${basics(to)}${twin(to)}${count(to)}${row("learning", Songs.of(name(to)))}</dl>
         <div class="sung">${[["songs", k.songs], ["movies", k.films]].map(([t, list]) => list ? `<dl><dt>${t}</dt><dd>${songs(list)}</dd></dl>` : "").join("")}</div>`}
         <p class="end"><a href="#from-${to}">sources</a></p>`;
     }
@@ -172,6 +172,7 @@
       <p class="s-print">The way up and down of most janya ragas is the same in two sources, both named on the page. Where ${link("https://en.wikipedia.org/wiki/List_of_Janya_ragas", "Wikipedia's list")} and ${link("https://karnatik.com/ragas.shtml", "Karnatik")} differ, the page follows Karnatik and says so. A raga that Karnatik doesn't describe is left out, unless another source agrees with Wikipedia. Musicians and books do differ, so a scale here is one accepted form, not the only one.</p>
       <p class="s-print">A janya raga is marked as Hindustani when two sources call it that, or say that Carnatic music took it from there. Both are named on its page. Carnatic musicians sing these ragas too, and may sing them differently. No mark means only that the sources we found don't settle it.</p>
       <p class="s-print">On the piano, each note stands on one of ${link("https://en.wikipedia.org/wiki/Melakarta", "the twelve semitones")} from sa to sa, which are the keys of ${link("https://karnatik.com/melas.shtml", "a piano")}. A few notes with different names share a key, such as R<sub>2</sub> and G<sub>1</sub>.</p>
+      <p class="s-print">The note on each key is where ${link("https://en.wikipedia.org/wiki/Staff_(music)", "the treble staff")} has it, with sa between middle C and the B above. Each swara has a line or space of its own, the next one up from the swara before it, and a sharp or flat where its key needs one. In the scale tab, a few janya ragas go below or above sa on their way. Their sources don't say where, so each note stands as near the one before it as it can. The clef is from ${link("https://github.com/notofonts/music", "Noto Music")}.</p>
       <p class="s-print">The chords are worked out from the notes, and don't come from a source. They are the ${link("https://en.wikipedia.org/wiki/Triad_(music)", "major, minor, diminished and augmented")} chords of three notes, where all three are heard going up, or all three coming down. They are what the notes allow, and not part of the tradition.</p>
       <p class="s-print">The scale is not the raga. Playing its notes in order isn't how it is sung.</p>
       <p class="s-print">Songs with notation and lessons are at ${link("https://www.shivkumar.org/music/", "shivkumar.org")}, by Shivkumar Kalyanaraman. Raaga links there and copies nothing. It isn't connected with any of its sources.</p>

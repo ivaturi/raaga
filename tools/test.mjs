@@ -46,6 +46,31 @@ for (const f of Object.keys(R.janya)) {
 }
 assert.deepEqual(R.keys("bhairavi").filter(k => k.way).map(k => k.l + k.n + k.way), ["D1down", "D2up"]);
 
+// On the staff: each swara has the next line or space, and its letter and sign lead back to its key, from any sa
+for (let sa = 0; sa < 12; sa++) for (const of of [...R.NAMES.map((_, i) => i + 1), ...Object.keys(R.janya)]) for (const s of R.keys(of)) {
+  const { step, letter, sign } = R.staff(s, sa), from = R.staff({ l: "S", key: 0 }, sa).step;
+  assert.equal(step - from, s.key === 12 ? 7 : "SRGMPDN".indexOf(s.l), `${of}: ${s.l}${s.n} has its own place`);
+  assert.equal(({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[letter] + sign + 24) % 12, (s.key + sa) % 12, `${of}: ${s.l}${s.n} from ${sa}`);
+  assert.ok(Math.abs(sign) < 3 && step >= -2 && step <= 11, `${of}: ${s.l}${s.n} fits the staff`);
+}
+// The way up and down: the same swaras, one sa to the other, without a leap over half an octave. Only these go past sa
+const past = new Set();
+for (const [of, up, down] of [...R.NAMES.map((_, i) => { const l = R.scale(i + 1).map(([l, n]) => l + (n || "")); return [i + 1, [l.join(" ")], [[...l].reverse().join(" ")]]; }), ...Object.entries(R.janya).map(([f, c]) => [f, c.up, c.down])])
+  for (const [way, lines] of [["up", up], ["down", down]]) for (const l of lines) {
+    const list = R.path(l, way === "up"), keys = list.map(s => s.key), written = l.split(" ");
+    assert.equal(list.map(s => s.l + s.n).join(" "), l, `${of}: its way ${way}`);
+    assert.ok(keys.every((k, i) => !i || Math.abs(k - keys[i - 1]) < 7), `${of}: no leap on its way ${way}`);
+    if (written[0] === "S" && written.at(-1) === "S") assert.deepEqual([keys[0], keys.at(-1)], way === "up" ? [0, 12] : [12, 0], `${of}: from sa to sa`);
+    if (keys.some(k => k < 0 || k > 12)) past.add(of);
+    for (const s of list) for (let sa = 0; sa < 12; sa++) { const { step, letter, sign } = R.staff(s, sa), at = R.staff({ l: "S", n: "", key: 0 }, sa).step + "SRGMPDN".indexOf(s.l); assert.ok((step - at) % 7 === 0 && Math.abs(sign) < 3 && /[A-G]/.test(letter), `${of}: ${s.l}${s.n} on the staff`); }
+  }
+assert.deepEqual([...past].sort(), ["darbar", "dwijavanthi", "kambhoji", "kurinji", "nadanamakriya", "punnagavarali", "senchurutti", "sindhubhairavi"]);
+assert.deepEqual(R.path("S N2 D2 P M1 G3 M1 R2 G2 R2 S N2 D2 N2 S", false).map(s => s.key), [12, 10, 9, 7, 5, 4, 5, 2, 3, 2, 0, -2, -3, -2, 0]);
+const onStaff = (of, sa) => R.keys(of).map(s => R.staff(s, sa)).map(({ letter, sign }) => letter + (sign < 0 ? "b".repeat(-sign) : "#".repeat(sign))).join(" ");
+assert.equal(onStaff(15, 0), "C Db E F G Ab B C");
+assert.equal(onStaff(29, 2), "D E F# G A B C# D");
+assert.equal(onStaff(1, 0), "C Db Ebb F G Ab Bbb C");
+
 // Chords: worked out here a second way, from which semitones are heard on each way
 const KINDS = { major: [0, 4, 7], minor: [0, 3, 7], diminished: [0, 3, 6], augmented: [0, 4, 8] };
 for (const of of [...R.NAMES.map((_, i) => i + 1), ...Object.keys(R.janya)]) {
