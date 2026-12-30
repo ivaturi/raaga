@@ -16,7 +16,7 @@ Run locally: `python3 -m http.server` and open it in a browser. The themes and t
 - `js/facts.js`: the facts, each with its sources.
 - `js/ragas.js`: the scale of each number, its keys, its notes on the staff, the chords its notes make, the ragas close to one, and finding by name.
 - `js/katapayadi.js`: how the first two syllables of each of the 72 names give its number.
-- `js/piano.js`: the piano keys, from any sa, and the chords on them.
+- `js/piano.js`: the way up and down on a staff, the piano keys, from any sa, and the chords on them.
 - `js/songs.js`: the songs you're learning, read from your own private repository, and the screen to practise them, with the whole song in swaras.
 - `js/wheel.js`: the home screen.
 - `js/app.js`: the other pages.
@@ -51,4 +51,4 @@ Nothing goes in from memory. A line needs two sources that agree, or it stays ou
 
 Raaga isn't connected with its sources. It links to them and copies no notation or lyrics.
 
-MIT, see [LICENSE](LICENSE). The Inter font has [its own licence](fonts/Inter-OFL.txt).
+MIT, see [LICENSE](LICENSE). The Inter font has [its own licence](fonts/Inter-OFL.txt), and so has [Noto Music](fonts/NotoMusic-OFL.txt), whose clef is on the staffs.

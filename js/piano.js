@@ -1,4 +1,4 @@
-// A raga's notes on piano keys, from one sa to the next, and the chords they make. A tap on any key makes it sa; it is C until then, and the choice is kept on the device.
+// A raga's way up and down on a staff, its notes on piano keys, from one sa to the next, and the chords they make. A tap on any key makes it sa; it is C until then, and the choice is kept on the device.
 const Piano = (() => {
   const KEYS = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"], STORE = "raaga.sa";
   const white = k => ![1, 3, 6, 8, 10].includes(k % 12);
@@ -18,6 +18,29 @@ const Piano = (() => {
     for (let n = 10; n <= step; n += 2) lines += `M${at - 6.5} ${up(n)}h13`;
     for (const [d, w] of signs) { marks += `<path class="sign" d="${d}" transform="translate(${left + w / 2} ${up(step)})"/>`; left += w; }
     return `<g class="staff ${kind}"><path d="${lines}"/>${marks}<ellipse cx="${at}" cy="${up(step)}" rx="3.9" ry="2.7" transform="rotate(-18 ${at} ${up(step)})"/></g>`;
+  }
+
+  // The way up and the way down on a staff each, with the swaras under them.
+  const CLEF = "M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288 1100Q295 1142 307 1177Q320 1217 341 1252Q362 1288 386 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 908Q496 837 460 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 468Q604 433 632 377Q661 321 661 254Q661 177 622 116Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164Q544 -182 545 -195Q546 -208 546 -225Q546 -275 522 -314Q497 -354 456 -376Q414 -398 363 -398Q311 -398 271 -378Q231 -359 208 -324Q185 -290 185 -245Q185 -197 212 -165Q238 -133 287 -133Q329 -133 356 -164Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -160Q503 -131 493 -91Q483 -51 478 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192 675Q253 741 314 801ZM341 826Q364 838 390 870Q416 903 440 945Q464 987 479 1030Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398 1162Q376 1140 358 1104Q341 1067 331 1022Q321 977 321 930Q321 898 328 872Q334 846 341 826ZM495 55Q593 97 593 227Q593 270 571 306Q549 341 512 362Q475 383 429 383ZM398 379Q371 373 347 354Q323 334 308 306Q294 279 294 248Q294 223 307 196Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 302 151Q271 176 254 212Q236 247 236 287Q236 330 254 370Q271 410 302 442Q334 474 374 490L345 641Q229 547 174 456Q120 366 120 277Q120 212 154 156Q188 100 247 66Q306 31 380 31Q400 31 420 35Q441 39 464 45Z";
+  function line(list, sa) {
+    const W = 340, G = 7.2, places = list.map(s => Ragas.staff(s, sa)), low = Math.min(-3, ...places.map(p => p.step)), high = Math.max(10, ...places.map(p => p.step));
+    const base = (high + 1) * G / 2 + 3, y = n => base - n * G / 2, H = y(low) + 24, x0 = 31, w = (W - x0) / list.length, k = Math.min(1.25, w / 21);
+    let d = "", out = "";
+    for (let n = 0; n < 9; n += 2) d += `M0 ${y(n)}h${W}`;
+    places.forEach(({ step, sign }, i) => {
+      const signs = SIGNS[sign] || [], room = signs.reduce((a, s) => a + s[1], 0) * k, x = x0 + w * (i + .5) + (room ? 2 : 0), s = list[i];
+      for (let n = -2; n >= step; n -= 2) d += `M${x - 8} ${y(n)}h16`;
+      for (let n = 10; n <= step; n += 2) d += `M${x - 8} ${y(n)}h16`;
+      let left = x - 6 - room;
+      for (const [p, wide] of signs) { out += `<path class="sign" d="${p}" transform="translate(${left + wide * k / 2} ${y(step)}) scale(${k})"/>`; left += wide * k; }
+      out += `<ellipse class="${s.l === "S" ? "sa" : ""}" cx="${x}" cy="${y(step)}" rx="4.9" ry="3.4" transform="rotate(-18 ${x} ${y(step)})"/><text class="${s.l === "S" ? "sa" : ""}" x="${x}" y="${H - 5}" font-size="${list.length > 12 ? 12 : 13.5}">${s.l}<tspan font-size="9.5" dy="2">${s.n}</tspan></text>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${list.map(s => s.l + s.n).join(" ")}"><path class="five" d="${d}"/><path class="clef" d="${CLEF}" transform="translate(0 ${y(2)}) scale(${G / 250} ${-G / 250})"/>${out}</svg>`;
+  }
+  function written(of) {
+    const c = Ragas.janya[of], up = c ? c.up : [Ragas.scale(of).map(([l, n]) => l + (n || "")).join(" ")], down = c ? c.down : [up[0].split(" ").reverse().join(" ")];
+    const [there, back] = [up.map(l => Ragas.path(l, true)), down.map(l => Ragas.path(l, false))], past = [...there, ...back].flat().some(s => s.key < 0 || s.key > 12);
+    return `<div class="written" data-of="${of}"><p>aarohana</p>${there.map(l => line(l, sa)).join("")}<p>avarohana</p>${back.map(l => line(l, sa)).join("")}${past ? `<p class="past">which notes go below or above sa is worked out, not from a source</p>` : ""}</div>`;
   }
 
   // first: the key that is sa, counted from a C. from: the sa before it, whose keys stand out of sight at the left, to slide away.
@@ -89,6 +112,7 @@ const Piano = (() => {
     const old = sa, on = k > old;   // the white key left of a black sa is the only one below it
     sa = k % 12;
     try { localStorage.setItem(STORE, sa); } catch (e) {}   // it still changes, until the page is closed
+    for (const p of document.querySelectorAll(".written")) p.outerHTML = written(p.dataset.of);
     for (const p of document.querySelectorAll(".piano")) {
       const slides = on && !matchMedia("(prefers-reduced-motion: reduce)").matches;
       p.innerHTML = inside(p.dataset.of, slides ? k : sa, slides ? old : sa);
@@ -109,5 +133,5 @@ const Piano = (() => {
     choose(+b.dataset.key);
     box.querySelector("[tabindex]").focus({ preventScroll: true });
   });
-  return { KEYS, sa: () => sa, choose, chords: of => `<div class="chords">${chords(of)}</div>`, html: of => `<div class="piano" data-of="${of}">${inside(of)}</div>` };
+  return { KEYS, written, sa: () => sa, choose, chords: of => `<div class="chords">${chords(of)}</div>`, html: (of, chorded) => { if (!chorded) on = {}; return `<div class="piano" data-of="${of}">${inside(of)}</div>`; } };
 })();

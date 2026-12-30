@@ -2,11 +2,13 @@
 
 Newest first. Each entry carries the summary that also goes in the GitHub Release.
 
-## 0.8.0 · Staff notes on the piano (2026-12-30)
+## 0.8.0 · Staff notes, and a tab for the scale (2026-12-30)
 
 **What's new for you**
 
-- On a raga's piano, each key shows its note as sheet music writes it, above the swara. It follows the sa you choose.
+- The piano tab is now two: scale and chords.
+- The scale tab has the aarohana and the avarohana on a staff each, with the swaras under the notes and the piano below.
+- On the piano, each key shows its note as sheet music writes it, above the swara. It follows the sa you choose.
 - Each swara has its own line or space on the staff, so R3 and G2 look different though they share a key.
 - A black key is now called what the staff says: R1 from C is D♭, where it was C♯.
 
@@ -16,9 +18,10 @@ Newest first. Each entry carries the summary that also goes in the GitHub Releas
 
 **Known gaps**
 
-- The staff has no clef. It is always the treble one, for the right hand.
+- The staff on a key has no clef. It is always the treble one, for the right hand.
+- Eight janya ragas, such as dwijavanthi, go below or above sa on their way. Their sources don't say where, so it is worked out, and the page says so.
 - A few swaras need a double sign, such as G1 from C: E with two flats, on the D key.
-- On an iPhone, more of the piano pages scroll a little, because the keys are taller. They stay in sight.
+- On a small iPhone, and for some chords on an iPad on its side, the page scrolls a little.
 - The songs you're learning have no staff notes on their keys.
 
 ## 0.7.1 · Numbers on the wheel (2026-12-28)

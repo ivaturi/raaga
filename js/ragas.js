@@ -27,8 +27,17 @@ const Ragas = (() => {
   // sa: 0 to 11, from C. step: lines and spaces above the lowest line of the treble staff, where C is -2. sign: 1 for a sharp, -1 for a flat, 2 and -2 for two of them.
   const LETTER = [0, 0, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6], PLAIN = [0, 2, 4, 5, 7, 9, 11];   // which of C D E F G A B sa is called by; the key of each letter
   function staff(s, sa) {
-    const at = LETTER[sa] + "SRGMPDN".indexOf(s.l) + (s.key === 12 ? 7 : 0);
-    return { step: at - 2, letter: "CDEFGAB"[at % 7], sign: s.key + sa - PLAIN[at % 7] - 12 * Math.floor(at / 7) };
+    const at = LETTER[sa] + "SRGMPDN".indexOf(s.l) + 7 * Math.floor((s.key - ABOVE[s.l] - (s.n || 0)) / 12);
+    return { step: at - 2, letter: "CDEFGAB"[(at + 7) % 7], sign: s.key + sa - PLAIN[(at + 7) % 7] - 12 * Math.floor(at / 7) };
+  }
+  // A way up or down as places in semitones from the lower sa: each note as near the one before it as it can be, from one sa to the other.
+  function path(line, up) {
+    const list = line.split(" "), at = s => ABOVE[s[0]] + +(s[1] || 0), first = list.indexOf("S"), last = list.lastIndexOf("S");
+    let ways = [-12, 0, 12].map(o => ({ cost: 0, keys: [at(list[0]) + o] }));
+    const ok = (i, k) => up ? (i !== first || k === 0) && (i !== list.length - 1 || list[i] !== "S" || first === last || k === 12) : (i !== last || k === 0) && (i || list[0] !== "S" || first === last || k === 12);
+    ways = ways.filter(w => ok(0, w.keys[0]));
+    for (let i = 1; i < list.length; i++) ways = [-12, 0, 12].map(o => at(list[i]) + o).filter(k => ok(i, k)).map(k => ways.map(w => ({ cost: w.cost + Math.abs(k - w.keys.at(-1)), keys: [...w.keys, k] })).sort((a, b) => a.cost - b.cost)[0]).filter(Boolean);
+    return ways.sort((a, b) => a.cost - b.cost)[0].keys.map((key, i) => ({ l: list[i][0], n: list[i][1] || "", key }));
   }
   // The chords of three notes that start on each note, as [kind, its notes]. All three have to be heard going up, or all three coming down.
   const KINDS = [["major", 4, 7], ["minor", 3, 7], ["diminished", 3, 6], ["augmented", 4, 8]];
@@ -67,6 +76,6 @@ const Ragas = (() => {
     const found = by(n => n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 9, 2);
     return found.length || q.length < 4 ? found : by(n => apart(q, n), Math.max(1, q.length / 4));
   }
-  return { NAMES, CHAKRAS, PAIRS, name, chakra, scale, swaras, heard, keys, staff, chords, close, matches, janya, facts: facts.melas };
+  return { NAMES, CHAKRAS, PAIRS, name, chakra, scale, swaras, heard, keys, staff, path, chords, close, matches, janya, facts: facts.melas };
 })();
 if (typeof module !== "undefined") module.exports = Ragas;
